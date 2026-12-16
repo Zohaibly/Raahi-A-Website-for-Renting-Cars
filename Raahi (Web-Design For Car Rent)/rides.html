@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<!--
+  HOW THIS PAGE WORKS
+  - Styling uses Tailwind classes. Examples: py-24 = space above and below,
+    flex / grid = layout, lg: = only on large screens, hover: = on mouse over.
+  - "sticky top-0 z-50" keeps the header visible while scrolling.
+  - mx-auto + max-w-[1248px] centres the content.
+-->
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rides | Raahi</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script>
+  tailwind.config = { theme: { extend: {
+    colors: { navy:'#10223f', deep:'#0b1a33', brand:'#f5a524', label:'#c98211', soft:'#f8fafc', cream:'#fefaf2' },
+    fontFamily: { sans:['Inter','sans-serif'], head:['Sora','sans-serif'] }
+  } } }
+</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="font-sans text-navy antialiased">
+
+<!-- Reusable logo icon -->
+<svg class="hidden">
+  <symbol id="logo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+    <circle cx="6" cy="6" r="2"/><circle cx="18" cy="18" r="2"/><path d="M8 6h9a3 3 0 010 6H7a3 3 0 000 6h9"/>
+  </symbol>
+</svg>
+
+<!-- ===== Navbar ===== -->
+<header class="sticky top-0 z-50 border-b border-slate-200 bg-white/95 backdrop-blur">
+  <div class="mx-auto flex h-[72px] max-w-[1248px] items-center justify-between px-6">
+    <a href="index.html#home" class="flex items-center gap-2.5 font-head text-2xl font-bold">
+      <span class="grid h-9 w-9 place-items-center rounded-[10px] bg-brand"><svg class="h-6 w-6"><use href="#logo"/></svg></span>Raahi
+    </a>
+    <nav class="hidden gap-7 text-sm font-medium text-slate-700 lg:flex">
+      <a href="rides.html" aria-current="page" class="text-label">Rides</a>
+      <a href="rent.html" class="hover:text-label">Rent a Car</a>
+      <a href="pricing.html" class="hover:text-label">Pricing</a>
+      <a href="captain.html" class="hover:text-label">Become a Captain</a>
+      <a href="about.html" class="hover:text-label">About</a>
+      <a href="contact.html" class="hover:text-label">Contact</a>
+    </nav>
+    <div class="hidden items-center gap-6 text-sm font-semibold lg:flex">
+      <a href="login.html">Log in</a>
+      <a href="signup.html" class="rounded-lg bg-brand px-5 py-3 shadow-md shadow-brand/20 hover:brightness-95">Sign up</a>
+    </div>
+    <details class="lg:hidden">
+      <summary class="cursor-pointer list-none text-2xl">☰</summary>
+      <nav class="absolute inset-x-0 top-[72px] flex flex-col gap-4 border-b bg-white p-6 font-medium">
+        <a href="rides.html">Rides</a><a href="rent.html">Rent a Car</a><a href="pricing.html">Pricing</a><a href="captain.html">Become a Captain</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="login.html">Log in</a><a href="signup.html">Sign up</a>
+      </nav>
+    </details>
+  </div>
+</header>
+
+<!-- Page heading -->
+<section class="bg-gradient-to-br from-soft to-blue-50">
+  <div class="mx-auto max-w-[1248px] px-6 py-[72px]">
+    <p class="text-[13px] text-slate-500"><a href="index.html">Home</a><span class="mx-2.5 text-slate-300">/</span>Choose how you travel</p>
+    <h1 class="mt-10 font-head text-4xl font-bold tracking-tight sm:text-[56px] sm:leading-tight">Choose how you travel</h1>
+    <p class="mt-5 max-w-[670px] text-lg leading-7 text-slate-500">From beating rush-hour traffic to a comfortable airport run, there’s a Raahi for every journey.</p>
+  </div>
+</section>
+
+<!-- "md:order-last" swaps the photo to the right on every second row -->
+<!-- Ride options -->
+<section class="bg-[#fffffb] py-12">
+  <div class="mx-auto max-w-[1248px] space-y-24 px-6">
+    <article class="grid items-center gap-8 md:grid-cols-2 md:gap-20">
+      <!-- ADD IMAGE HERE: put "seaside.jpg" inside the images folder -->
+      <img src="images/seaside.jpg.jpeg.jpeg" alt="Bike" class="h-[320px] w-full rounded-3xl object-cover lg:h-[460px] ">
+      <div>
+        <p class="text-[13px] font-bold text-slate-300">01</p>
+        <svg class="mt-6 h-8 w-8 text-label" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="5.5" cy="17" r="3.5"/><circle cx="18.5" cy="17" r="3.5"/><circle cx="15" cy="5" r="1"/><path d="M12 18v-4l-3-3 4-3 2 3h3"/></svg>
+        <h2 class="mt-3 font-head text-[42px] font-bold">Bike</h2>
+        <p class="mt-3 text-lg text-slate-500">Zip through busy streets and get there faster.</p>
+        <ul class="mt-5 grid grid-cols-2 gap-4 text-sm text-slate-600"><li><span class="mr-2 text-emerald-500">✓</span>1 passenger</li><li><span class="mr-2 text-emerald-500">✓</span>Base fare Rs. 60</li><li><span class="mr-2 text-emerald-500">✓</span>Rs. 18 per km</li></ul>
+        <a href="checkout.html" class="mt-7 inline-block rounded-lg bg-brand px-5 py-3 text-sm font-semibold shadow-md shadow-brand/30">Book bike &nbsp;→</a>
+      </div>
+    </article>
+    <article class="grid items-center gap-8 md:grid-cols-2 md:gap-20">
+      <!-- ADD IMAGE HERE: put "honda-city.jpg" inside the images folder -->
+      <img src="images/honda-city.jpg.jpeg.jpeg" alt="Car" class="h-[320px] w-full rounded-3xl object-cover lg:h-[460px] md:order-last">
+      <div>
+        <p class="text-[13px] font-bold text-slate-300">02</p>
+        <svg class="mt-6 h-8 w-8 text-label" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 17H3v-5l3-1 3-4h6l4 4 2 1v5h-2M9 17h6"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg>
+        <h2 class="mt-3 font-head text-[42px] font-bold">Car</h2>
+        <p class="mt-3 text-lg text-slate-500">Comfortable, dependable travel for everyday plans.</p>
+        <ul class="mt-5 grid grid-cols-2 gap-4 text-sm text-slate-600"><li><span class="mr-2 text-emerald-500">✓</span>4 passengers</li><li><span class="mr-2 text-emerald-500">✓</span>Base fare Rs. 150</li><li><span class="mr-2 text-emerald-500">✓</span>Rs. 29 per km</li></ul>
+        <a href="checkout.html" class="mt-7 inline-block rounded-lg bg-brand px-5 py-3 text-sm font-semibold shadow-md shadow-brand/30">Book car &nbsp;→</a>
+      </div>
+    </article>
+    <article class="grid items-center gap-8 md:grid-cols-2 md:gap-20">
+      <!-- ADD IMAGE HERE: put "seaside.jpg" inside the images folder -->
+      <img src="images/seaside.jpg.jpeg.jpeg" alt="AC Car" class="h-[320px] w-full rounded-3xl object-cover lg:h-[460px] ">
+      <div>
+        <p class="text-[13px] font-bold text-slate-300">03</p>
+        <svg class="mt-6 h-8 w-8 text-label" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h18v7H3zM7 8h10M8 15v3a2 2 0 01-3 1M12 15v6M16 15v3a2 2 0 003 1"/></svg>
+        <h2 class="mt-3 font-head text-[42px] font-bold">AC Car</h2>
+        <p class="mt-3 text-lg text-slate-500">Comfortable, dependable travel for everyday plans.</p>
+        <ul class="mt-5 grid grid-cols-2 gap-4 text-sm text-slate-600"><li><span class="mr-2 text-emerald-500">✓</span>4 passengers</li><li><span class="mr-2 text-emerald-500">✓</span>Base fare Rs. 220</li><li><span class="mr-2 text-emerald-500">✓</span>Rs. 40 per km</li><li><span class="mr-2 text-emerald-500">✓</span>Air conditioned</li></ul>
+        <a href="checkout.html" class="mt-7 inline-block rounded-lg bg-brand px-5 py-3 text-sm font-semibold shadow-md shadow-brand/30">Book ac car &nbsp;→</a>
+      </div>
+    </article>
+    <article class="grid items-center gap-8 md:grid-cols-2 md:gap-20">
+      <!-- ADD IMAGE HERE: put "toyota-hiace.jpg" inside the images folder -->
+      <img src="images/toyota-hiace.jpg.jpeg.jpeg" alt="Rickshaw" class="h-[320px] w-full rounded-3xl object-cover lg:h-[460px] md:order-last">
+      <div>
+        <p class="text-[13px] font-bold text-slate-300">04</p>
+        <svg class="mt-6 h-8 w-8 text-label" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 18a10 10 0 1116 0M12 14l4-5"/></svg>
+        <h2 class="mt-3 font-head text-[42px] font-bold">Rickshaw</h2>
+        <p class="mt-3 text-lg text-slate-500">Comfortable, dependable travel for everyday plans.</p>
+        <ul class="mt-5 grid grid-cols-2 gap-4 text-sm text-slate-600"><li><span class="mr-2 text-emerald-500">✓</span>3 passengers</li><li><span class="mr-2 text-emerald-500">✓</span>Base fare Rs. 100</li><li><span class="mr-2 text-emerald-500">✓</span>Rs. 51 per km</li></ul>
+        <a href="checkout.html" class="mt-7 inline-block rounded-lg bg-brand px-5 py-3 text-sm font-semibold shadow-md shadow-brand/30">Book rickshaw &nbsp;→</a>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- Compare table -->
+<section class="bg-soft py-20">
+  <div class="mx-auto max-w-[1248px] px-6">
+    <h2 class="font-head text-[42px] font-bold tracking-tight">Compare your options</h2>
+    <p class="mt-2 text-lg text-slate-500">Transparent fares help you choose with confidence.</p>
+    <div class="mt-9 overflow-x-auto rounded-2xl border border-slate-200 bg-white">
+      <table class="w-full min-w-[700px] text-left text-sm">
+        <thead class="bg-soft text-xs uppercase text-slate-500"><tr><th class="px-5 py-4">Ride type</th><th class="px-5 py-4">Seats</th><th class="px-5 py-4">AC</th><th class="px-5 py-4">Base fare</th><th class="px-5 py-4">Per km</th><th class="px-5 py-4">Best for</th></tr></thead>
+        <tbody>
+          <tr class="border-t border-slate-200"><td class="p-5 font-bold">Bike</td><td class="p-5">1</td><td class="p-5">—</td><td class="p-5">Rs. 60</td><td class="p-5">Rs. 18</td><td class="p-5">Traffic</td></tr>
+          <tr class="border-t border-slate-200"><td class="p-5 font-bold">Car</td><td class="p-5">4</td><td class="p-5">—</td><td class="p-5">Rs. 150</td><td class="p-5">Rs. 29</td><td class="p-5">Daily trips</td></tr>
+          <tr class="border-t border-slate-200"><td class="p-5 font-bold">AC Car</td><td class="p-5">4</td><td class="p-5">Yes</td><td class="p-5">Rs. 220</td><td class="p-5">Rs. 40</td><td class="p-5">Comfort</td></tr>
+          <tr class="border-t border-slate-200"><td class="p-5 font-bold">Rickshaw</td><td class="p-5">3</td><td class="p-5">—</td><td class="p-5">Rs. 100</td><td class="p-5">Rs. 51</td><td class="p-5">Short hops</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- Safety -->
+<section class="bg-[#fffffb] py-24">
+  <div class="mx-auto max-w-[1248px] px-6">
+    <h2 class="text-center font-head text-[42px] font-bold tracking-tight">Safety at every turn</h2>
+    <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      <article class="rounded-2xl border border-slate-200 p-6 shadow-sm"><span class="text-2xl text-brand">➤</span><h3 class="mt-4 font-head text-lg font-semibold">Live trip sharing</h3><p class="mt-3 text-sm leading-5 text-slate-500">Smart, built-in protection for every journey.</p></article>
+      <article class="rounded-2xl border border-slate-200 p-6 shadow-sm"><span class="text-2xl text-brand">🛡︎</span><h3 class="mt-4 font-head text-lg font-semibold">SOS button</h3><p class="mt-3 text-sm leading-5 text-slate-500">Smart, built-in protection for every journey.</p></article>
+      <article class="rounded-2xl border border-slate-200 p-6 shadow-sm"><span class="text-2xl text-brand">✓</span><h3 class="mt-4 font-head text-lg font-semibold">Driver verification</h3><p class="mt-3 text-sm leading-5 text-slate-500">Smart, built-in protection for every journey.</p></article>
+      <article class="rounded-2xl border border-slate-200 p-6 shadow-sm"><span class="text-2xl text-brand">▯</span><h3 class="mt-4 font-head text-lg font-semibold">Trip recording</h3><p class="mt-3 text-sm leading-5 text-slate-500">Smart, built-in protection for every journey.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- <details> opens and closes without JavaScript -->
+<!-- FAQ -->
+<section class="bg-soft py-20">
+  <div class="mx-auto max-w-[848px] px-6">
+    <h2 class="mb-10 text-center font-head text-[42px] font-bold tracking-tight">Questions, answered</h2>
+    <div class="divide-y divide-slate-200 border-y border-slate-200">
+      <details class="group py-6" open><summary class="flex cursor-pointer list-none justify-between font-semibold">How do I book a ride?<span class="transition group-open:rotate-180">⌄</span></summary><p class="mt-6 text-sm text-slate-500">Enter your pickup and drop-off, choose a ride type, and confirm. Your captain details appear instantly.</p></details>
+      <details class="group py-6"><summary class="flex cursor-pointer list-none justify-between font-semibold">Can I pay in cash?<span class="transition group-open:rotate-180">⌄</span></summary><p class="mt-6 text-sm text-slate-500">Yes. You can pay by cash, card, Easypaisa or JazzCash.</p></details>
+      <details class="group py-6"><summary class="flex cursor-pointer list-none justify-between font-semibold">Are Raahi captains verified?<span class="transition group-open:rotate-180">⌄</span></summary><p class="mt-6 text-sm text-slate-500">Yes. Every captain goes through identity and vehicle checks.</p></details>
+      <details class="group py-6"><summary class="flex cursor-pointer list-none justify-between font-semibold">Can I cancel my booking?<span class="transition group-open:rotate-180">⌄</span></summary><p class="mt-6 text-sm text-slate-500">Yes, you can cancel your booking from the app.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- Call to action -->
+<section class="bg-brand py-12">
+  <div class="mx-auto flex max-w-[1248px] flex-wrap items-center justify-between gap-6 px-6">
+    <div><h2 class="font-head text-4xl font-bold tracking-tight">Ready to move with Raahi?</h2><p class="mt-3">Book a safe, reliable ride in just a few taps.</p></div>
+    <a href="index.html#home" class="rounded-lg bg-navy px-5 py-3 text-sm font-semibold text-white">Book a ride &nbsp;→</a>
+  </div>
+</section>
+
+<!-- Footer: logo column and three link columns -->
+<!-- ===== 8. Footer ===== -->
+<footer id="contact" class="bg-deep pb-8 pt-20 text-sm text-slate-400">
+  <div class="mx-auto max-w-[1248px] px-6">
+    <div class="grid gap-10 md:grid-cols-[470px_1fr_1fr_1fr] md:gap-0">
+      <div>
+        <div class="w-fit text-center font-head text-xs font-bold text-white"><span class="grid h-9 w-9 place-items-center rounded-[10px] bg-brand text-navy"><svg class="h-6 w-6"><use href="#logo"/></svg></span>Raahi</div>
+        <p class="mt-6 max-w-[320px] text-base leading-6">Ride or rent, anywhere in Pakistan. Safe, simple and always there when you need us.</p>
+        <div class="mt-6 flex gap-2.5 text-white">
+          <a href="#" aria-label="Email" class="grid h-9 w-9 place-items-center rounded-full border border-white/15">@</a>
+          <a href="#" aria-label="Chat" class="grid h-9 w-9 place-items-center rounded-full border border-white/15">◯</a>
+          <a href="#" aria-label="Send" class="grid h-9 w-9 place-items-center rounded-full border border-white/15">➤</a>
+        </div>
+      </div>
+      <nav class="flex flex-col gap-3"><h3 class="mb-2 font-head font-semibold text-brand">Company</h3><a href="about.html">About</a><a href="contact.html">Careers</a><a href="contact.html">Press</a><a href="contact.html">Contact</a></nav>
+      <nav class="flex flex-col gap-3"><h3 class="mb-2 font-head font-semibold text-brand">Services</h3><a href="rides.html">Bike</a><a href="rides.html">Car</a><a href="rides.html">AC Car</a><a href="rent.html">Car Rental</a></nav>
+      <nav class="flex flex-col gap-3"><h3 class="mb-2 font-head font-semibold text-brand">Support</h3><a href="contact.html#faq">Help center</a><a href="#">Safety</a><a href="#">Terms</a><a href="#">Privacy</a></nav>
+    </div>
+    <div class="mt-16 flex justify-between border-t border-white/10 pt-6 text-xs text-slate-500"><p>© 2026 Raahi. All rights reserved.</p><p>English ⌄</p></div>
+  </div>
+</footer>
+</body>
+</html>

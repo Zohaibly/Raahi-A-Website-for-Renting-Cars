@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<!--
+  HOW THIS PAGE WORKS
+  - Styling uses Tailwind classes. Examples: py-24 = space above and below,
+    flex / grid = layout, lg: = only on large screens, hover: = on mouse over.
+  - "sticky top-0 z-50" keeps the header visible while scrolling.
+  - mx-auto + max-w-[1248px] centres the content.
+-->
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Raahi | Ride or rent in Pakistan</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script>
+  tailwind.config = { theme: { extend: {
+    colors: { navy:'#10223f', deep:'#0b1a33', brand:'#f5a524', label:'#c98211', soft:'#f8fafc', cream:'#fefaf2' },
+    fontFamily: { sans:['Inter','sans-serif'], head:['Sora','sans-serif'] }
+  } } }
+</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="font-sans text-navy antialiased">
+
+<!-- Reusable logo icon -->
+<svg class="hidden">
+  <symbol id="logo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+    <circle cx="6" cy="6" r="2"/><circle cx="18" cy="18" r="2"/><path d="M8 6h9a3 3 0 010 6H7a3 3 0 000 6h9"/>
+  </symbol>
+</svg>
+
+<!-- ===== Navbar ===== -->
+<header class="sticky top-0 z-50 border-b border-slate-200 bg-white/95 backdrop-blur">
+  <div class="mx-auto flex h-[72px] max-w-[1248px] items-center justify-between px-6">
+    <a href="#home" class="flex items-center gap-2.5 font-head text-2xl font-bold">
+      <span class="grid h-9 w-9 place-items-center rounded-[10px] bg-brand"><svg class="h-6 w-6"><use href="#logo"/></svg></span>Raahi
+    </a>
+    <nav class="hidden gap-7 text-sm font-medium text-slate-700 lg:flex">
+      <a href="rides.html" class="hover:text-label">Rides</a>
+      <a href="rent.html" class="hover:text-label">Rent a Car</a>
+      <a href="pricing.html" class="hover:text-label">Pricing</a>
+      <a href="captain.html" class="hover:text-label">Become a Captain</a>
+      <a href="about.html" class="hover:text-label">About</a>
+      <a href="contact.html" class="hover:text-label">Contact</a>
+    </nav>
+    <div class="hidden items-center gap-6 text-sm font-semibold lg:flex">
+      <a href="login.html">Log in</a>
+      <a href="signup.html" class="rounded-lg bg-brand px-5 py-3 shadow-md shadow-brand/20 hover:brightness-95">Sign up</a>
+    </div>
+    <details class="lg:hidden">
+      <summary class="cursor-pointer list-none text-2xl">☰</summary>
+      <nav class="absolute inset-x-0 top-[72px] flex flex-col gap-4 border-b bg-white p-6 font-medium">
+        <a href="rides.html">Rides</a><a href="rent.html">Rent a Car</a><a href="pricing.html">Pricing</a><a href="captain.html">Become a Captain</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="login.html">Log in</a><a href="signup.html">Sign up</a>
+      </nav>
+    </details>
+  </div>
+</header>
+
+<!-- Big photo banner with the booking form -->
+<!-- ===== 1. Hero ===== -->
+<section id="home" class="relative bg-deep">
+<!-- ADD IMAGE HERE: put "hero-bg.jpg" inside the images folder -->
+<img src="images/hero-bg.jpg.jpeg.jpeg" alt="" class="absolute inset-0 h-full w-full object-cover">
+  <div class="absolute inset-0 bg-gradient-to-r from-deep via-deep/80 to-transparent"></div>
+  <div class="relative mx-auto grid max-w-[1248px] items-center gap-10 px-6 py-11 lg:grid-cols-[1fr_477px]">
+    <div class="text-white">
+      <span class="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-2 text-xs font-semibold">
+        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg>Pakistan's trusted travel partner
+      </span>
+      <h1 class="mt-5 font-head text-5xl font-bold leading-[1.1] tracking-tight sm:text-[64px]">Every journey,<br><span class="text-brand">made simple.</span></h1>
+      <p class="mt-6 max-w-xl text-lg leading-[30px] text-slate-300">Book a safe ride across town or rent the perfect car for your next adventure—all in one place.</p>
+      <div class="mt-8 flex gap-3 text-sm font-semibold">
+        <a href="rides.html" class="rounded-lg bg-brand px-5 py-3 text-navy">Book a ride &nbsp;→</a>
+        <a href="#rentals" class="rounded-lg border border-white/40 px-5 py-3">Rent a car</a>
+      </div>
+      <div class="mt-10 flex gap-8 text-xs text-slate-300">
+        <div class="border-l-2 border-brand pl-3"><b class="block font-head text-lg text-white">2M+</b>rides completed</div>
+        <div class="border-l-2 border-brand pl-3"><b class="block font-head text-lg text-white">4.8</b>average rating</div>
+      </div>
+    </div>
+
+    <div class="rounded-2xl bg-white p-7 shadow-2xl">
+      <div class="grid grid-cols-2 rounded-xl bg-slate-100 p-1 text-center text-sm font-semibold">
+        <a href="#home" class="rounded-lg bg-white py-3 shadow">Ride</a>
+        <a href="#rentals" class="py-3 text-slate-500">Rent a car</a>
+      </div>
+      <h2 class="mt-6 font-head text-[22px] font-semibold">Where are you going?</h2>
+      <form class="mt-5 space-y-4 text-xs font-semibold">
+        <label class="block">Pickup<input type="text" placeholder="Enter pickup location" class="mt-2 h-12 w-full rounded-lg border border-slate-200 px-4 text-sm font-normal outline-none focus:border-brand"></label>
+        <label class="block">Drop-off<input type="text" placeholder="Where to?" class="mt-2 h-12 w-full rounded-lg border border-slate-200 px-4 text-sm font-normal outline-none focus:border-brand"></label>
+        <label class="block">Ride type<select class="mt-2 h-12 w-full rounded-lg border border-slate-200 bg-white px-4 text-sm font-normal outline-none focus:border-brand"><option>Select ride type</option><option>Bike</option><option>Car</option><option>AC Car</option><option>Rickshaw</option></select></label>
+        <button type="button" class="!mt-6 w-full rounded-lg bg-brand py-3 text-sm shadow-lg shadow-brand/30">Find a ride &nbsp;→</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- Four ride cards in a responsive grid -->
+<!-- ===== 2. Ride types ===== -->
+<section id="rides" class="scroll-mt-[72px] py-24">
+  <div class="mx-auto max-w-[1248px] px-6">
+    <p class="text-xs font-bold tracking-widest text-label">MOVE YOUR WAY</p>
+    <h2 class="mt-2 font-head text-[42px] font-bold leading-tight tracking-tight">A ride for every moment</h2>
+    <p class="mt-4 max-w-2xl text-[17px] leading-7 text-slate-500">Affordable everyday options, professional captains and clear prices before you book.</p>
+    <div class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      <article class="rounded-2xl border border-slate-200 p-6 shadow-sm">
+        <div class="grid h-[52px] w-[52px] place-items-center rounded-xl bg-amber-50"><svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="5.5" cy="17" r="3.5"/><circle cx="18.500" cy="17" r="3.5"/><circle cx="15" cy="5" r="1"/><path d="M12 18v-4l-3-3 4-3 2 3h3"/></svg></div>
+        <h3 class="mt-5 font-head text-xl font-semibold">Bike</h3><p class="mt-1 text-sm text-slate-500">1 passenger</p>
+        <p class="mt-7 text-[11px] text-slate-400">FROM</p><p class="font-head text-2xl font-bold">Rs. 60</p>
+        <a href="rides.html" class="mt-5 inline-block text-sm font-semibold text-label">Book now &nbsp;→</a>
+      </article>
+      <article class="rounded-2xl border border-slate-200 p-6 shadow-sm">
+        <div class="grid h-[52px] w-[52px] place-items-center rounded-xl bg-blue-50"><svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 17H3v-5l3-1 3-4h6l4 4 2 1v5h-2M9 17h6"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg></div>
+        <h3 class="mt-5 font-head text-xl font-semibold">Car</h3><p class="mt-1 text-sm text-slate-500">4 passengers</p>
+        <p class="mt-7 text-[11px] text-slate-400">FROM</p><p class="font-head text-2xl font-bold">Rs. 150</p>
+        <a href="rides.html" class="mt-5 inline-block text-sm font-semibold text-label">Book now &nbsp;→</a>
+      </article>
+      <article class="rounded-2xl border border-slate-200 p-6 shadow-sm">
+        <div class="grid h-[52px] w-[52px] place-items-center rounded-xl bg-teal-50"><svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h18v7H3zM7 8h10M8 15v3a2 2 0 01-3 1M12 15v6M16 15v3a2 2 0 003 1"/></svg></div>
+        <h3 class="mt-5 font-head text-xl font-semibold">AC Car</h3><p class="mt-1 text-sm text-slate-500">4 passengers</p>
+        <p class="mt-7 text-[11px] text-slate-400">FROM</p><p class="font-head text-2xl font-bold">Rs. 220</p>
+        <a href="rides.html" class="mt-5 inline-block text-sm font-semibold text-label">Book now &nbsp;→</a>
+      </article>
+      <article class="rounded-2xl border border-slate-200 p-6 shadow-sm">
+        <div class="grid h-[52px] w-[52px] place-items-center rounded-xl bg-purple-50"><svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 18a10 10 0 1116 0M12 14l4-5"/></svg></div>
+        <h3 class="mt-5 font-head text-xl font-semibold">Rickshaw</h3><p class="mt-1 text-sm text-slate-500">3 passengers</p>
+        <p class="mt-7 text-[11px] text-slate-400">FROM</p><p class="font-head text-2xl font-bold">Rs. 100</p>
+        <a href="rides.html" class="mt-5 inline-block text-sm font-semibold text-label">Book now &nbsp;→</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 3. Steps ===== -->
+<section id="steps" class="scroll-mt-[72px] bg-soft py-24">
+  <div class="mx-auto max-w-[1248px] px-6 text-center">
+    <p class="text-xs font-bold tracking-widest text-label">SIMPLE BY DESIGN</p>
+    <h2 class="mx-auto mt-2 max-w-[600px] font-head text-[42px] font-bold leading-[1.18] tracking-tight">From here to there in three steps</h2>
+    <div class="mt-11 grid gap-6 text-left md:grid-cols-3 md:gap-12">
+      <article class="rounded-2xl border border-slate-200 bg-white p-8"><b class="text-sm text-label">01</b><h3 class="mt-10 font-head text-xl font-semibold">Tell us where</h3><p class="mt-3 text-sm text-slate-500">Set your pickup and destination.</p></article>
+      <article class="rounded-2xl border border-slate-200 bg-white p-8"><b class="text-sm text-label">02</b><h3 class="mt-10 font-head text-xl font-semibold">Choose your ride</h3><p class="mt-3 text-sm text-slate-500">See options and upfront fares.</p></article>
+      <article class="rounded-2xl border border-slate-200 bg-white p-8"><b class="text-sm text-label">03</b><h3 class="mt-10 font-head text-xl font-semibold">Ride with confidence</h3><p class="mt-3 text-sm text-slate-500">Track, share and pay your way.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- Car cards: photo, details and price -->
+<!-- ===== 4. Rentals ===== -->
+<section id="rentals" class="scroll-mt-[72px] py-24">
+  <div class="mx-auto max-w-[1248px] px-6">
+    <div class="flex flex-wrap items-center justify-between gap-4">
+      <div>
+        <p class="text-xs font-bold tracking-widest text-label">EXPLORE MORE</p>
+        <h2 class="mt-2 font-head text-[40px] font-bold leading-tight tracking-tight">Popular rentals in Lahore</h2>
+        <p class="mt-3 text-[17px] text-slate-500">Well-maintained cars for workdays, weekends and everything between.</p>
+      </div>
+      <a href="rent.html" class="rounded-lg border border-slate-300 px-5 py-3 text-sm font-semibold">View all cars &nbsp;→</a>
+    </div>
+    <div class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      <article class="overflow-hidden rounded-2xl border border-slate-200 shadow-sm">
+        <!-- ADD IMAGE HERE: put "suzuki-alto.jpg" inside the images folder -->
+        <div class="relative"><img src="images/suzuki-alto.jpg.jpeg.jpeg" alt="Suzuki Alto" class="h-[190px] w-full object-cover"><span class="absolute left-3 top-3 rounded-full bg-brand px-2.5 py-1 text-[10px] font-bold">Hatchback</span><button aria-label="Save" class="absolute right-3 top-3 h-9 w-9 rounded-full bg-white text-xl">♡</button></div>
+        <div class="p-[18px]"><div class="flex justify-between"><h3 class="font-head text-lg font-semibold">Suzuki Alto</h3><span class="text-xs font-bold text-label">★ 4.7</span></div><p class="text-xs text-slate-400">or similar</p><p class="my-4 border-y border-slate-100 py-4 text-xs text-slate-500">👥 5 &nbsp; ⏱ Auto &nbsp; ⛽ Petrol</p><div class="flex items-center justify-between"><p class="text-xs text-slate-400"><b class="block font-head text-lg text-navy">Rs. 4,500</b>/ day</p><a href="car.html" class="rounded-lg bg-brand px-4 py-3 text-xs font-bold">View car</a></div></div>
+      </article>
+      <article class="overflow-hidden rounded-2xl border border-slate-200 shadow-sm">
+        <!-- ADD IMAGE HERE: put "honda-city.jpg" inside the images folder -->
+        <div class="relative"><img src="images/honda-city.jpg.jpeg.jpeg" alt="Honda City" class="h-[190px] w-full object-cover"><span class="absolute left-3 top-3 rounded-full bg-brand px-2.5 py-1 text-[10px] font-bold">Sedan</span><button aria-label="Save" class="absolute right-3 top-3 h-9 w-9 rounded-full bg-white text-xl">♡</button></div>
+        <div class="p-[18px]"><div class="flex justify-between"><h3 class="font-head text-lg font-semibold">Honda City</h3><span class="text-xs font-bold text-label">★ 4.9</span></div><p class="text-xs text-slate-400">or similar</p><p class="my-4 border-y border-slate-100 py-4 text-xs text-slate-500">👥 5 &nbsp; ⏱ Auto &nbsp; ⛽ Petrol</p><div class("flex items-center justify-between"><p class("text-xs text-slate-400"><b class("block font-head text-lg text-navy">Rs. 8,500</b>/ day</p><a href("car.html" class("rounded-lg bg-brand px-4 py-3 text-xs font-bold">View car</a></div></div>
+      </article>
+      <article class="overflow-hidden rounded-2xl border border-slate-200 shadow-sm">
+        <!-- ADD IMAGE HERE: put "toyota-corolla.jpg" inside the images folder -->
+        <div class="relative"><img src="images/toyota-corolla.jpg.jpeg.jpeg" alt="Toyota Corolla" class="h-[190px] w-full object-cover"><span class="absolute left-3 top-3 rounded-full bg-brand px-2.5 py-1 text-[10px] font-bold">Popular</span><button aria-label="Save" class="absolute right-3 top-3 h-9 w-9 rounded-full bg-white text-xl">♡</button></div>
+        <div class="p-[18px]"><div class="flex justify-between"><h3 class="font-head text-lg font-semibold">Toyota Corolla</h3><span class="text-xs font-bold text-label">★ 4.8</span></div><p class="text-xs text-slate-400">or similar</p><p class="my-4 border-y border-slate-100 py-4 text-xs text-slate-500">👥 5 &nbsp; ⏱ Auto &nbsp; ⛽ Petrol</p><div class="flex items-center justify-between"><p class="text-xs text-slate-400"><b class="block font-head text-lg text-navy">Rs. 12,500</b>/ day</p><a href="car.html" class="rounded-lg bg-brand px-4 py-3 text-xs font-bold">View car</a></div></div>
+      </article>
+      <article class="overflow-hidden rounded-2xl border border-slate-200 shadow-sm">
+        <!-- ADD IMAGE HERE: put "toyota-hiace.jpg" inside the images folder -->
+        <div class="relative"><img src="images/toyota-hiace.jpg.jpeg.jpeg" alt="Toyota Hiace" class="h-[190px] w-full object-cover"><span class="absolute left-3 top-3 rounded-full bg-brand px-2.5 py-1 text-[10px] font-bold">Van</span><button aria-label="Save" class="absolute right-3 top-3 h-9 w-9 rounded-full bg-white text-xl">♡</button></div>
+        <div class="p-[18px]"><div class="flex justify-between"><h3 class="font-head text-lg font-semibold">Toyota Hiace</h3><span class="text-xs font-bold text-label">★ 4.8</span></div><p class="text-xs text-slate-400">or similar</p><p class="my-4 border-y border-slate-100 py-4 text-xs text-slate-500">👥 5 &nbsp; ⏱ Auto &nbsp; ⛽ Petrol</p><div class="flex items-center justify-between"><p class="text-xs text-slate-400"><b class="block font-head text-lg text-navy">Rs. 18,000</b>/ day</p><a href="car.html" class="rounded-lg bg-brand px-4 py-3 text-xs font-bold">View car</a></div></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 5. Why Raahi ===== -->
+<section id="why" class="scroll-mt-[72px] bg-navy py-24 text-white">
+  <div class="mx-auto max-w-[1248px] px-6">
+    <p class="text-center text-xs font-bold tracking-widest text-label">WHY RAAHI</p>
+    <h2 class="mx-auto mt-2 max-w-[580px] text-center font-head text-[42px] font-bold leading-[1.18] tracking-tight">Built around your peace of mind</h2>
+    <div class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      <article class="rounded-2xl border border-white/10 bg-white/5 p-6"><span class="text-2xl text-brand">🛡︎</span><h3 class="mt-6 font-head text-lg font-semibold">Verified captains</h3><p class="mt-3 text-[13px] leading-5 text-slate-400">Identity and vehicle checks for every captain.</p></article>
+      <article class="rounded-2xl border border-white/10 bg-white/5 p-6"><span class="grid h-7 w-7 place-items-center rounded-full border-2 border-brand text-brand">$</span><h3 class="mt-6 font-head text-lg font-semibold">Clear, fixed fares</h3><p class="mt-3 text-[13px] leading-5 text-slate-400">Know the price before you start your ride.</p></article>
+      <article class="rounded-2xl border border-white/10 bg-white/5 p-6"><svg class="h-7 w-7 text-brand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 18v-6a8 8 0 0116 0v6M4 14h3v6H4zM17 14h3v6h-3z"/></svg><h3 class="mt-6 font-head text-lg font-semibold">Here, 24/7</h3><p class="mt-3 text-[13px] leading-5 text-slate-400">Real people ready to help at any hour.</p></article>
+      <article class="rounded-2xl border border-white/10 bg-white/5 p-6"><svg class="h-7 w-7 text-brand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M3 13h5c1 3 7 3 8 0h5"/></svg><h3 class="mt-6 font-head text-lg font-semibold">Pay your way</h3><p class="mt-3 text-[13px] leading-5 text-slate-400">Cash, card, Easypaisa or JazzCash.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 6. App ===== -->
+<section class="bg-cream py-20">
+  <div class="mx-auto grid max-w-[1248px] items-center gap-14 px-6 lg:grid-cols-2">
+    <div class="mx-auto h-[510px] w-[265px] -rotate-[4deg] rounded-[42px] border-[7px] border-navy bg-white p-3 shadow-2xl">
+      <div class="h-full rounded-[28px] bg-soft p-4 pt-7">
+        <p class="flex items-center gap-2 font-head text-lg font-bold"><span class="grid h-7 w-7 place-items-center rounded-lg bg-brand"><svg class="h-5 w-5"><use href="#logo"/></svg></span>Raahi</p>
+        <div class="map mt-5 grid h-[280px] place-items-center rounded-2xl bg-blue-50 text-3xl text-red-600">⚲</div>
+        <div class="mt-5 rounded-xl bg-white p-4 text-xs shadow-lg">Your captain is arriving<b class="mt-2 block">2 min away</b></div>
+      </div>
+    </div>
+    <div>
+      <p class="text-xs font-bold tracking-widest text-label">RAAHI IN YOUR POCKET</p>
+      <h2 class="mt-3 font-head text-[42px] font-bold leading-[1.18] tracking-tight">Wherever you're going, we're ready</h2>
+      <p class="mt-5 text-[17px] leading-7 text-slate-600">Book rides, track your captain, manage rentals and get support from one simple app.</p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a href="#" class="flex items-center gap-3 rounded-lg bg-navy px-5 py-2.5 text-white"><span class="text-2xl">▯</span><span class="text-[10px]">Download on the<b class="block text-sm">App Store</b></span></a>
+        <a href="#" class="flex items-center gap-3 rounded-lg bg-navy px-5 py-2.5 text-white"><span class="text-2xl">✧</span><span class="text-[10px]">Get it on<b class="block text-sm">Google Play</b></span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 7. Reviews ===== -->
+<section class="bg-soft py-24">
+  <div class="mx-auto max-w-[1248px] px-6">
+    <p class="text-center text-xs font-bold tracking-widest text-label">RIDER STORIES</p>
+    <h2 class="mt-3 text-center font-head text-[42px] font-bold leading-tight tracking-tight">Pakistan moves with Raahi</h2>
+    <div class="mt-10 grid gap-5 md:grid-cols-3">
+      <figure class="rounded-2xl border border-slate-200 bg-white p-7"><p class="text-brand">★★★★★</p><blockquote class="mt-5 text-[15px] leading-6">“The upfront fare and live tracking make my daily commute completely stress-free.”</blockquote><figcaption class="mt-6 flex items-center gap-3"><span class="grid h-10 w-10 place-items-center rounded-full bg-blue-50 font-bold">A</span><span class="font-semibold">Ayesha Khan<small class="block font-normal text-slate-400">Lahore</small></span></figcaption></figure>
+      <figure class="rounded-2xl border border-slate-200 bg-white p-7"><p class="text-brand">★★★★★</p><blockquote class="mt-5 text-[15px] leading-6">“I rented a clean Corolla for our family trip. The whole process took minutes.”</blockquote><figcaption class="mt-6 flex items-center gap-3"><span class="grid h-10 w-10 place-items-center rounded-full bg-blue-50 font-bold">H</span><span class="font-semibold">Hamza Ali<small class="block font-normal text-slate-400">Karachi</small></span></figcaption></figure>
+      <figure class="rounded-2xl border border-slate-200 bg-white p-7"><p class="text-brand">★★★★★</p><blockquote class="mt-5 text-[15px] leading-6">“My captain was courteous, on time and the support team was genuinely helpful.”</blockquote><figcaption class="mt-6 flex items-center gap-3"><span class="grid h-10 w-10 place-items-center rounded-full bg-blue-50 font-bold">S</span><span class="font-semibold">Sara Ahmed<small class="block font-normal text-slate-400">Islamabad</small></span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- Captain banner -->
+<section id="captain" class="scroll-mt-[72px] bg-brand py-12">
+  <div class="mx-auto flex max-w-[1248px] flex-wrap items-center justify-between gap-6 px-6">
+    <div><h2 class="font-head text-4xl font-bold tracking-tight">Drive with Raahi. Earn on your schedule.</h2><p class="mt-3">Join thousands of captains building a better future.</p></div>
+    <a href="captain.html" class="rounded-lg bg-navy px-5 py-3 text-sm font-semibold text-white">Become a captain &nbsp;→</a>
+  </div>
+</section>
+
+<!-- Footer: logo column and three link columns -->
+<!-- ===== 8. Footer ===== -->
+<footer id="contact" class="bg-deep pb-8 pt-20 text-sm text-slate-400">
+  <div class="mx-auto max-w-[1248px] px-6">
+    <div class="grid gap-10 md:grid-cols-[470px_1fr_1fr_1fr] md:gap-0">
+      <div>
+        <div class="w-fit text-center font-head text-xs font-bold text-white"><span class="grid h-9 w-9 place-items-center rounded-[10px] bg-brand text-navy"><svg class="h-6 w-6"><use href="#logo"/></svg></span>Raahi</div>
+        <p class="mt-6 max-w-[320px] text-base leading-6">Ride or rent, anywhere in Pakistan. Safe, simple and always there when you need us.</p>
+        <div class="mt-6 flex gap-2.5 text-white">
+          <a href="#" aria-label="Email" class="grid h-9 w-9 place-items-center rounded-full border border-white/15">@</a>
+          <a href="#" aria-label="Chat" class="grid h-9 w-9 place-items-center rounded-full border border-white/15">◯</a>
+          <a href="#" aria-label="Send" class="grid h-9 w-9 place-items-center rounded-full border border-white/15">➤</a>
+        </div>
+      </div>
+      <nav class="flex flex-col gap-3"><h3 class="mb-2 font-head font-semibold text-brand">Company</h3><a href="about.html">About</a><a href="contact.html">Careers</a><a href="contact.html">Press</a><a href="contact.html">Contact</a></nav>
+      <nav class="flex flex-col gap-3"><h3 class="mb-2 font-head font-semibold text-brand">Services</h3><a href="#rides">Bike</a><a href="#rides">Car</a><a href="#rides">AC Car</a><a href="rent.html">Car Rental</a></nav>
+      <nav class="flex flex-col gap-3"><h3 class="mb-2 font-head font-semibold text-brand">Support</h3><a href="contact.html#faq">Help center</a><a href="#">Safety</a><a href="#">Terms</a><a href="#">Privacy</a></nav>
+    </div>
+    <div class="mt-16 flex justify-between border-t border-white/10 pt-6 text-xs text-slate-500"><p>© 2026 Raahi. All rights reserved.</p><p>English ⌄</p></div>
+  </div>
+</footer>
+</body>
+</html>

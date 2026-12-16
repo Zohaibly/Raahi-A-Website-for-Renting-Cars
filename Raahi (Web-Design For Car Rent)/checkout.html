@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<!--
+  HOW THIS PAGE WORKS
+  - Styling uses Tailwind classes. Examples: py-24 = space above and below,
+    flex / grid = layout, lg: = only on large screens, hover: = on mouse over.
+  - "sticky top-0 z-50" keeps the header visible while scrolling.
+  - mx-auto + max-w-[1248px] centres the content.
+-->
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checkout | Raahi</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script>
+  tailwind.config = { theme: { extend: {
+    colors: { navy:'#10223f', deep:'#0b1a33', brand:'#f5a524', label:'#c98211', soft:'#f8fafc', cream:'#fefaf2' },
+    fontFamily: { sans:['Inter','sans-serif'], head:['Sora','sans-serif'] }
+  } } }
+</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="font-sans text-navy antialiased">
+
+<!-- Reusable logo icon -->
+<svg class="hidden">
+  <symbol id="logo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+    <circle cx="6" cy="6" r="2"/><circle cx="18" cy="18" r="2"/><path d="M8 6h9a3 3 0 010 6H7a3 3 0 000 6h9"/>
+  </symbol>
+</svg>
+
+<!-- ===== Navbar ===== -->
+<header class="sticky top-0 z-50 border-b border-slate-200 bg-white/95 backdrop-blur">
+  <div class="mx-auto flex h-[72px] max-w-[1248px] items-center justify-between px-6">
+    <a href="index.html#home" class="flex items-center gap-2.5 font-head text-2xl font-bold">
+      <span class="grid h-9 w-9 place-items-center rounded-[10px] bg-brand"><svg class="h-6 w-6"><use href="#logo"/></svg></span>Raahi
+    </a>
+    <nav class="hidden gap-7 text-sm font-medium text-slate-700 lg:flex">
+      <a href="rides.html" class="hover:text-label">Rides</a>
+      <a href="rent.html" class="hover:text-label">Rent a Car</a>
+      <a href="pricing.html" class="hover:text-label">Pricing</a>
+      <a href="captain.html" class="hover:text-label">Become a Captain</a>
+      <a href="about.html" class="hover:text-label">About</a>
+      <a href="contact.html" class="hover:text-label">Contact</a>
+    </nav>
+    <div class="hidden items-center gap-6 text-sm font-semibold lg:flex">
+      <a href="login.html">Log in</a>
+      <a href="signup.html" class="rounded-lg bg-brand px-5 py-3 shadow-md shadow-brand/20 hover:brightness-95">Sign up</a>
+    </div>
+    <details class="lg:hidden">
+      <summary class="cursor-pointer list-none text-2xl">☰</summary>
+      <nav class="absolute inset-x-0 top-[72px] flex flex-col gap-4 border-b bg-white p-6 font-medium">
+        <a href="rides.html">Rides</a><a href="rent.html">Rent a Car</a><a href="pricing.html">Pricing</a><a href="captain.html">Become a Captain</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="login.html">Log in</a><a href="signup.html">Sign up</a>
+      </nav>
+    </details>
+  </div>
+</header>
+
+<!-- Page heading -->
+<section class="border-b border-slate-200 bg-gradient-to-br from-soft to-blue-50"><div class="mx-auto max-w-[1248px] px-6 py-[72px]">
+<p class="text-[13px] text-slate-500"><a href="index.html">Home</a> / Complete your booking</p>
+<h1 class="mt-10 font-head text-4xl font-bold tracking-tight sm:text-[56px]">Complete your booking</h1>
+<p class="mt-5 text-lg text-slate-500">You’re one step away from the road.</p></div></section>
+
+<section class="mx-auto max-w-[1248px] px-6 py-20">
+<!-- Progress steps 1 to 4 -->
+<div class="flex flex-wrap items-center gap-3 text-xs font-semibold">
+<span class="grid h-8 w-8 place-items-center rounded-full bg-brand">✓</span><span>Trip details</span><span class="hidden h-px flex-1 bg-slate-200 sm:block"></span>
+<span class="grid h-8 w-8 place-items-center rounded-full bg-brand">✓</span><span>Your details</span><span class="hidden h-px flex-1 bg-slate-200 sm:block"></span>
+<span class="grid h-8 w-8 place-items-center rounded-full bg-brand">3</span><span>Payment</span><span class="hidden h-px flex-1 bg-slate-200 sm:block"></span>
+<span class="grid h-8 w-8 place-items-center rounded-full border border-slate-300 text-slate-400">4</span><span>Confirmation</span>
+</div>
+
+<!-- The form: onsubmit shows a success message instead of reloading -->
+<form class="mt-10 grid items-start gap-10 lg:grid-cols-[1fr_338px]" onsubmit="event.preventDefault(); document.getElementById('done').classList.remove('hidden')">
+<div class="space-y-5">
+<!-- 01 Trip summary -->
+<div class="rounded-2xl border border-slate-200 bg-white p-7"><div class="flex justify-between"><h2 class="font-head text-lg font-semibold"><span class="mr-2 text-sm text-label">01</span>Trip summary</h2><a href="car.html" class="text-sm font-semibold text-label">Edit</a></div>
+<div class="mt-6 flex items-center gap-4 rounded-xl bg-soft p-3">
+<!-- ADD IMAGE HERE: put "toyota-corolla.jpg" inside the images folder -->
+<img src="images/toyota-corolla.jpg.jpeg.jpeg" alt="" class="object-cover h-16 w-24 rounded-lg">
+<p class="text-sm font-semibold">Toyota Corolla Altis<small class="block font-normal text-slate-500">18–21 May · Lahore</small></p></div></div>
+
+<!-- 02 Your details -->
+<div class="rounded-2xl border border-slate-200 bg-white p-7"><h2 class="font-head text-lg font-semibold"><span class="mr-2 text-sm text-label">02</span>Your details</h2>
+<div class="mt-6 grid gap-4 text-xs font-semibold sm:grid-cols-2"><label>Full name<input type="text" required placeholder="Ayesha Khan" class="mt-2 h-12 w-full rounded-lg border border-slate-200 bg-white px-4 text-sm font-normal outline-none focus:border-brand"></label><label>Phone<input type="tel" required placeholder="+92 300 0000000" class="mt-2 h-12 w-full rounded-lg border border-slate-200 bg-white px-4 text-sm font-normal outline-none focus:border-brand"></label><label>Email<input type="email" required placeholder="you@example.com" class="mt-2 h-12 w-full rounded-lg border border-slate-200 bg-white px-4 text-sm font-normal outline-none focus:border-brand"></label><label>CNIC (optional)<input type="text"  placeholder="35202-1234567-8" class="mt-2 h-12 w-full rounded-lg border border-slate-200 bg-white px-4 text-sm font-normal outline-none focus:border-brand"></label>
+<label class="sm:col-span-2">Special requests<textarea rows="3" placeholder="Anything we should know?" class="mt-2 h-12 w-full rounded-lg border border-slate-200 bg-white px-4 text-sm font-normal outline-none focus:border-brand h-auto py-3"></textarea></label>
+<label class="cursor-pointer rounded-xl border border-dashed border-slate-400 py-6 text-center sm:col-span-2"><span class="block text-2xl text-label">⇧</span>Upload driving license<small class="block font-normal text-slate-500">Drag and drop or browse · PNG, JPG or PDF</small><input type="file" accept=".png,.jpg,.pdf" class="sr-only"></label></div></div>
+
+<!-- 03 Payment method (the chosen option turns orange) -->
+<div class="rounded-2xl border border-slate-200 bg-white p-7"><h2 class="font-head text-lg font-semibold"><span class="mr-2 text-sm text-label">03</span>Payment method</h2>
+<div class="mt-6 grid gap-2 sm:grid-cols-2"><label class="flex cursor-pointer items-center gap-3 rounded-lg border border-slate-200 p-4 text-sm has-[:checked]:border-brand has-[:checked]:bg-amber-50"><span>💵</span>Cash on pickup<input type="radio" name="pay"  class="ml-auto accent-brand"></label><label class="flex cursor-pointer items-center gap-3 rounded-lg border border-slate-200 p-4 text-sm has-[:checked]:border-brand has-[:checked]:bg-amber-50"><span>📱</span>Easypaisa<input type="radio" name="pay"  class="ml-auto accent-brand"></label><label class="flex cursor-pointer items-center gap-3 rounded-lg border border-slate-200 p-4 text-sm has-[:checked]:border-brand has-[:checked]:bg-amber-50"><span>📱</span>JazzCash<input type="radio" name="pay"  class="ml-auto accent-brand"></label><label class="flex cursor-pointer items-center gap-3 rounded-lg border border-slate-200 p-4 text-sm has-[:checked]:border-brand has-[:checked]:bg-amber-50"><span>💳</span>Debit or credit card<input type="radio" name="pay" checked class="ml-auto accent-brand"></label></div>
+<div class="mt-6 grid gap-4 text-xs font-semibold sm:grid-cols-2"><label>Card number<input type="text"  placeholder="1234 5678 9012 3456" class="mt-2 h-12 w-full rounded-lg border border-slate-200 bg-white px-4 text-sm font-normal outline-none focus:border-brand"></label><label>Name on card<input type="text"  placeholder="Ayesha Khan" class="mt-2 h-12 w-full rounded-lg border border-slate-200 bg-white px-4 text-sm font-normal outline-none focus:border-brand"></label><label>Expiry<input type="text"  placeholder="MM / YY" class="mt-2 h-12 w-full rounded-lg border border-slate-200 bg-white px-4 text-sm font-normal outline-none focus:border-brand"></label><label>CVV<input type="text"  placeholder="123" class="mt-2 h-12 w-full rounded-lg border border-slate-200 bg-white px-4 text-sm font-normal outline-none focus:border-brand"></label></div>
+<label class="mt-7 flex gap-2 text-xs text-slate-500"><input type="checkbox" required class="accent-brand">I agree to Raahi’s terms and rental policy.</label></div></div>
+
+<!-- Order summary (stays on screen while scrolling) -->
+<aside class="space-y-3 rounded-2xl border border-slate-200 p-5 shadow-xl lg:sticky lg:top-24">
+<h2 class="font-head text-lg font-semibold">Order summary</h2>
+<div class="mt-6 flex items-center gap-4 rounded-xl bg-soft p-3">
+<!-- ADD IMAGE HERE: put "toyota-corolla.jpg" inside the images folder -->
+<img src="images/toyota-corolla.jpg.jpeg.jpeg" alt="" class="object-cover h-16 w-24 rounded-lg">
+<p class="text-sm font-semibold">Toyota Corolla<small class="block font-normal text-slate-500">3 rental days</small></p></div>
+<div class="flex justify-between text-sm text-slate-500"><span>Subtotal</span><b class="text-navy">Rs. 37,500</b></div><div class="flex justify-between text-sm text-slate-500"><span>Driver fee</span><b class="text-navy">Rs. 0</b></div><div class="flex justify-between text-sm text-slate-500"><span>Tax (5%)</span><b class="text-navy">Rs. 1,875</b></div><div class="flex justify-between text-sm text-slate-500"><span>Discount</span><b class="text-navy">− Rs. 1,000</b></div>
+<p class="flex justify-between border-t border-slate-200 pt-4 font-head font-bold"><span>Total</span><span>Rs. 38,375</span></p>
+<button class="w-full rounded-lg bg-brand py-3 text-sm font-bold">Confirm booking</button>
+<p class="text-center text-xs text-slate-500">🔒 Your payment is secure and encrypted.</p>
+<p id="done" class="hidden rounded-lg bg-teal-50 p-3 text-center text-sm font-semibold text-teal-700">Booking confirmed (demo)</p></aside>
+</form></section>
+
+<!-- Footer: logo column and three link columns -->
+<!-- ===== 8. Footer ===== -->
+<footer id="contact" class="bg-deep pb-8 pt-20 text-sm text-slate-400">
+  <div class="mx-auto max-w-[1248px] px-6">
+    <div class="grid gap-10 md:grid-cols-[470px_1fr_1fr_1fr] md:gap-0">
+      <div>
+        <div class="w-fit text-center font-head text-xs font-bold text-white"><span class="grid h-9 w-9 place-items-center rounded-[10px] bg-brand text-navy"><svg class="h-6 w-6"><use href="#logo"/></svg></span>Raahi</div>
+        <p class="mt-6 max-w-[320px] text-base leading-6">Ride or rent, anywhere in Pakistan. Safe, simple and always there when you need us.</p>
+        <div class="mt-6 flex gap-2.5 text-white">
+          <a href="#" aria-label="Email" class="grid h-9 w-9 place-items-center rounded-full border border-white/15">@</a>
+          <a href="#" aria-label="Chat" class="grid h-9 w-9 place-items-center rounded-full border border-white/15">◯</a>
+          <a href="#" aria-label="Send" class="grid h-9 w-9 place-items-center rounded-full border border-white/15">➤</a>
+        </div>
+      </div>
+      <nav class="flex flex-col gap-3"><h3 class="mb-2 font-head font-semibold text-brand">Company</h3><a href="about.html">About</a><a href="contact.html">Careers</a><a href="contact.html">Press</a><a href="contact.html">Contact</a></nav>
+      <nav class="flex flex-col gap-3"><h3 class="mb-2 font-head font-semibold text-brand">Services</h3><a href="rides.html">Bike</a><a href="rides.html">Car</a><a href="rides.html">AC Car</a><a href="rent.html">Car Rental</a></nav>
+      <nav class="flex flex-col gap-3"><h3 class="mb-2 font-head font-semibold text-brand">Support</h3><a href="contact.html#faq">Help center</a><a href="#">Safety</a><a href="#">Terms</a><a href="#">Privacy</a></nav>
+    </div>
+    <div class="mt-16 flex justify-between border-t border-white/10 pt-6 text-xs text-slate-500"><p>© 2026 Raahi. All rights reserved.</p><p>English ⌄</p></div>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<!--
+  HOW THIS PAGE WORKS
+  - Styling uses Tailwind classes. Examples: py-24 = space above and below,
+    flex / grid = layout, lg: = only on large screens, hover: = on mouse over.
+  - "sticky top-0 z-50" keeps the header visible while scrolling.
+  - mx-auto + max-w-[1248px] centres the content.
+-->
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Become a Captain | Raahi</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script>
+  tailwind.config = { theme: { extend: {
+    colors: { navy:'#10223f', deep:'#0b1a33', brand:'#f5a524', label:'#c98211', soft:'#f8fafc', cream:'#fefaf2' },
+    fontFamily: { sans:['Inter','sans-serif'], head:['Sora','sans-serif'] }
+  } } }
+</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="font-sans text-navy antialiased">
+
+<!-- Reusable logo icon -->
+<svg class="hidden">
+  <symbol id="logo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+    <circle cx="6" cy="6" r="2"/><circle cx="18" cy="18" r="2"/><path d="M8 6h9a3 3 0 010 6H7a3 3 0 000 6h9"/>
+  </symbol>
+</svg>
+
+<!-- ===== Navbar ===== -->
+<header class="sticky top-0 z-50 border-b border-slate-200 bg-white/95 backdrop-blur">
+  <div class="mx-auto flex h-[72px] max-w-[1248px] items-center justify-between px-6">
+    <a href="index.html#home" class="flex items-center gap-2.5 font-head text-2xl font-bold">
+      <span class="grid h-9 w-9 place-items-center rounded-[10px] bg-brand"><svg class="h-6 w-6"><use href="#logo"/></svg></span>Raahi
+    </a>
+    <nav class="hidden gap-7 text-sm font-medium text-slate-700 lg:flex">
+      <a href="rides.html" class="hover:text-label">Rides</a>
+      <a href="rent.html" class="hover:text-label">Rent a Car</a>
+      <a href="pricing.html" class="hover:text-label">Pricing</a>
+      <a href="captain.html" aria-current="page" class="text-label">Become a Captain</a>
+      <a href="about.html" class="hover:text-label">About</a>
+      <a href="contact.html" class="hover:text-label">Contact</a>
+    </nav>
+    <div class="hidden items-center gap-6 text-sm font-semibold lg:flex">
+      <a href="login.html">Log in</a>
+      <a href="signup.html" class="rounded-lg bg-brand px-5 py-3 shadow-md shadow-brand/20 hover:brightness-95">Sign up</a>
+    </div>
+    <details class="lg:hidden">
+      <summary class="cursor-pointer list-none text-2xl">☰</summary>
+      <nav class="absolute inset-x-0 top-[72px] flex flex-col gap-4 border-b bg-white p-6 font-medium">
+        <a href="rides.html">Rides</a><a href="rent.html">Rent a Car</a><a href="pricing.html">Pricing</a><a href="captain.html">Become a Captain</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="login.html">Log in</a><a href="signup.html">Sign up</a>
+      </nav>
+    </details>
+  </div>
+</header>
+
+<!-- Hero: text on the left, driver photo on the right -->
+<section class="bg-navy text-white"><div class="mx-auto max-w-[1248px] px-6 grid items-center gap-10 py-20 lg:grid-cols-2">
+<div><span class="rounded-full border border-white/30 bg-white/10 px-4 py-2 text-xs font-bold">✨ Partner with Pakistan’s growing platform</span>
+<h1 class="mt-8 font-head text-5xl font-bold tracking-tight sm:text-[64px] sm:leading-[1.08]">Drive with Raahi.<br><span class="text-brand">Earn your way.</span></h1>
+<p class="mt-6 max-w-[540px] text-lg text-slate-300">Set your own hours, get weekly payouts and build a future on your terms.</p>
+<a href="#apply" class="mt-8 inline-block rounded-lg bg-brand px-5 py-3 text-sm font-semibold text-navy">Sign up as a captain →</a></div>
+<!-- ADD IMAGE HERE: put "captain-driver.jpg" inside the images folder -->
+<img src="images/captain-driver.jpg.jpeg.jpeg" alt="Driver beside a car" class="h-[420px] w-full rounded-3xl object-cover"></div></section>
+
+<!-- Three quick facts -->
+<section class="bg-[#112b50] py-10 text-center text-white"><div class="mx-auto max-w-[1248px] px-6 grid grid-cols-3 divide-x divide-white/15"><p class="text-xs text-slate-300"><b class="block font-head text-[28px] text-brand">Weekly</b>Fast payouts</p>
+<p class="text-xs text-slate-300"><b class="block font-head text-[28px] text-brand">Low</b>Commission</p>
+<p class="text-xs text-slate-300"><b class="block font-head text-[28px] text-brand">100%</b>Flexible hours</p></div></section>
+
+<!-- Benefits: 1 column on phones, 2 on tablets, 3 on desktops -->
+<section class="py-24"><div class="mx-auto max-w-[1248px] px-6 text-center"><p class="text-xs font-bold tracking-widest text-label">CAPTAIN BENEFITS</p><h2 class="mt-2 font-head text-[42px] font-bold leading-tight tracking-tight">More than a way to earn</h2>
+<div class="text-left"><div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3"><article class="rounded-2xl border border-slate-200 p-7"><span class="text-2xl text-label">👛</span><h3 class="mt-5 font-head text-lg font-semibold">Weekly payouts</h3><p class="mt-3 text-sm text-slate-500">Practical support designed around your working day.</p></article>
+<article class="rounded-2xl border border-slate-200 p-7"><span class="text-2xl text-label">⛽</span><h3 class="mt-5 font-head text-lg font-semibold">Fuel discounts</h3><p class="mt-3 text-sm text-slate-500">Practical support designed around your working day.</p></article>
+<article class="rounded-2xl border border-slate-200 p-7"><span class="text-2xl text-label">🛡︎</span><h3 class="mt-5 font-head text-lg font-semibold">Accident insurance</h3><p class="mt-3 text-sm text-slate-500">Practical support designed around your working day.</p></article>
+<article class="rounded-2xl border border-slate-200 p-7"><span class="text-2xl text-label">🎧</span><h3 class="mt-5 font-head text-lg font-semibold">In-app support</h3><p class="mt-3 text-sm text-slate-500">Practical support designed around your working day.</p></article>
+<article class="rounded-2xl border border-slate-200 p-7"><span class="text-2xl text-label">✓</span><h3 class="mt-5 font-head text-lg font-semibold">Free training</h3><p class="mt-3 text-sm text-slate-500">Practical support designed around your working day.</p></article>
+<article class="rounded-2xl border border-slate-200 p-7"><span class="text-2xl text-label">✨</span><h3 class="mt-5 font-head text-lg font-semibold">Performance bonuses</h3><p class="mt-3 text-sm text-slate-500">Practical support designed around your working day.</p></article></div></div></div></section>
+
+<!-- Four joining steps -->
+<section class="bg-soft py-20"><div class="mx-auto max-w-[1248px] px-6 text-center"><h2 class="mx-auto max-w-[580px] font-head text-[42px] font-bold leading-tight tracking-tight">Start earning in four simple steps</h2>
+<div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4"><article class="rounded-2xl border border-slate-200 p-7 bg-white text-left"><b class="text-sm text-label">01</b><h3 class="mt-10 font-head text-lg font-semibold">Sign up</h3><p class="mt-3 text-sm text-slate-500">Quick, guided and fully supported.</p></article><article class="rounded-2xl border border-slate-200 p-7 bg-white text-left"><b class="text-sm text-label">02</b><h3 class="mt-10 font-head text-lg font-semibold">Upload documents</h3><p class="mt-3 text-sm text-slate-500">Quick, guided and fully supported.</p></article><article class="rounded-2xl border border-slate-200 p-7 bg-white text-left"><b class="text-sm text-label">03</b><h3 class="mt-10 font-head text-lg font-semibold">Vehicle check</h3><p class="mt-3 text-sm text-slate-500">Quick, guided and fully supported.</p></article><article class="rounded-2xl border border-slate-200 p-7 bg-white text-left"><b class="text-sm text-label">04</b><h3 class="mt-10 font-head text-lg font-semibold">Start earning</h3><p class="mt-3 text-sm text-slate-500">Quick, guided and fully supported.</p></article></div></div></section>
+
+<!-- Requirements and earnings calculator -->
+<section class="py-24"><div class="mx-auto max-w-[1248px] px-6 grid items-start gap-20 lg:grid-cols-2">
+<div><p class="text-xs font-bold tracking-widest text-label">WHO CAN JOIN</p><h2 class="mt-2 font-head text-[42px] font-bold leading-tight tracking-tight">Simple requirements</h2>
+<div class="mt-9 grid gap-5 sm:grid-cols-2"><div class="rounded-2xl border border-slate-200 p-7"><h3 class="font-head text-lg font-semibold">For you</h3><ul class="mt-4 space-y-3 text-sm text-slate-500"><li><span class="mr-2 text-emerald-500">✓</span>Age 21 or older</li>
+<li><span class="mr-2 text-emerald-500">✓</span>Valid CNIC</li>
+<li><span class="mr-2 text-emerald-500">✓</span>Valid driving license</li>
+<li><span class="mr-2 text-emerald-500">✓</span>Clean driving record</li></ul></div><div class="rounded-2xl border border-slate-200 p-7"><h3 class="font-head text-lg font-semibold">For your vehicle</h3><ul class="mt-4 space-y-3 text-sm text-slate-500"><li><span class="mr-2 text-emerald-500">✓</span>Model 2012 or newer</li>
+<li><span class="mr-2 text-emerald-500">✓</span>Registration papers</li>
+<li><span class="mr-2 text-emerald-500">✓</span>Fitness certificate</li>
+<li><span class="mr-2 text-emerald-500">✓</span>Clean interior</li></ul></div></div></div>
+<div class="rounded-3xl bg-navy p-8 text-white shadow-2xl"><p class="text-xs font-bold tracking-widest text-label">EARNINGS CALCULATOR</p><h2 class="mt-2 font-head text-3xl font-semibold">Plan your week</h2>
+<!-- oninput is a one-line JavaScript that updates the number beside each slider -->
+<label class="mt-6 block text-xs font-semibold"><span class="flex justify-between">Hours per day<b class="text-brand"><output>8</output> hours</b></span><input type="range" min="2" max="14" value="8" class="mt-3 w-full accent-brand" oninput="this.parentElement.querySelector('output').textContent=this.value"></label><label class="mt-6 block text-xs font-semibold"><span class="flex justify-between">Days per week<b class="text-brand"><output>5</output> days</b></span><input type="range" min="3" max="7" value="5" class="mt-3 w-full accent-brand" oninput="this.parentElement.querySelector('output').textContent=this.value"></label>
+<label class="mt-6 block text-xs font-semibold">Vehicle type<select class="mt-2 h-12 w-full rounded-lg border border-slate-200 bg-white px-4 text-sm font-normal text-navy"><option>Car</option><option>Bike</option><option>Rickshaw</option></select></label>
+<div class="mt-6 rounded-xl bg-white/10 p-5 text-xs text-slate-300">Estimated weekly earnings<b class="block font-head text-2xl text-brand">Rs. 32,000–38,000</b></div></div></div></section>
+
+<!-- Application form (the hero button jumps here using id="apply") -->
+<section id="apply" class="scroll-mt-[72px] bg-navy py-24 text-white"><div class="mx-auto max-w-[1248px] px-6 grid items-center gap-20 lg:grid-cols-2">
+<div><p class="text-xs font-bold tracking-widest text-label">APPLY TODAY</p><h2 class="mt-2 font-head text-[42px] font-bold leading-tight tracking-tight">Your next chapter starts here</h2><p class="mt-5 text-lg text-slate-300">Complete the form and our team will call you within two working days.</p></div>
+<form class="grid gap-4 rounded-3xl bg-white p-8 text-xs font-semibold text-navy sm:grid-cols-2"><label>Full name<input placeholder="Your full name" class="mt-2 h-12 w-full rounded-lg border border-slate-200 bg-white px-4 text-sm font-normal text-navy"></label>
+<label>Phone number<input placeholder="+92" class="mt-2 h-12 w-full rounded-lg border border-slate-200 bg-white px-4 text-sm font-normal text-navy"></label>
+<label>City<input placeholder="Lahore" class="mt-2 h-12 w-full rounded-lg border border-slate-200 bg-white px-4 text-sm font-normal text-navy"></label>
+<label>Vehicle model<input placeholder="Honda City" class="mt-2 h-12 w-full rounded-lg border border-slate-200 bg-white px-4 text-sm font-normal text-navy"></label>
+<!-- Clicking the dashed box opens the hidden file picker -->
+<label class="cursor-pointer rounded-xl border border-dashed border-slate-400 py-6 text-center sm:col-span-2"><span class="block text-2xl text-label">⇧</span>Upload CNIC &amp; license<small class="block font-normal text-slate-400">PDF, PNG or JPG</small><input type="file" accept=".pdf,.png,.jpg" class="sr-only"></label>
+<button type="button" class="rounded-lg bg-brand py-3.5 text-sm sm:col-span-2">Submit application</button></form></div></section>
+
+<!-- Footer: logo column and three link columns -->
+<!-- ===== 8. Footer ===== -->
+<footer id="contact" class="bg-deep pb-8 pt-20 text-sm text-slate-400">
+  <div class="mx-auto max-w-[1248px] px-6">
+    <div class="grid gap-10 md:grid-cols-[470px_1fr_1fr_1fr] md:gap-0">
+      <div>
+        <div class="w-fit text-center font-head text-xs font-bold text-white"><span class="grid h-9 w-9 place-items-center rounded-[10px] bg-brand text-navy"><svg class="h-6 w-6"><use href="#logo"/></svg></span>Raahi</div>
+        <p class="mt-6 max-w-[320px] text-base leading-6">Ride or rent, anywhere in Pakistan. Safe, simple and always there when you need us.</p>
+        <div class="mt-6 flex gap-2.5 text-white">
+          <a href="#" aria-label="Email" class="grid h-9 w-9 place-items-center rounded-full border border-white/15">@</a>
+          <a href="#" aria-label="Chat" class="grid h-9 w-9 place-items-center rounded-full border border-white/15">◯</a>
+          <a href="#" aria-label="Send" class="grid h-9 w-9 place-items-center rounded-full border border-white/15">➤</a>
+        </div>
+      </div>
+      <nav class="flex flex-col gap-3"><h3 class="mb-2 font-head font-semibold text-brand">Company</h3><a href="about.html">About</a><a href="contact.html">Careers</a><a href="contact.html">Press</a><a href="contact.html">Contact</a></nav>
+      <nav class="flex flex-col gap-3"><h3 class="mb-2 font-head font-semibold text-brand">Services</h3><a href="rides.html">Bike</a><a href="rides.html">Car</a><a href="rides.html">AC Car</a><a href="rent.html">Car Rental</a></nav>
+      <nav class="flex flex-col gap-3"><h3 class="mb-2 font-head font-semibold text-brand">Support</h3><a href="contact.html#faq">Help center</a><a href="#">Safety</a><a href="#">Terms</a><a href="#">Privacy</a></nav>
+    </div>
+    <div class="mt-16 flex justify-between border-t border-white/10 pt-6 text-xs text-slate-500"><p>© 2026 Raahi. All rights reserved.</p><p>English ⌄</p></div>
+  </div>
+</footer>
+</body>
+</html>

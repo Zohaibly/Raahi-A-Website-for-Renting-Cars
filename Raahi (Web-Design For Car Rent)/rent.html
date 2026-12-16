@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<!--
+  HOW THIS PAGE WORKS
+  - Styling uses Tailwind classes. Examples: py-24 = space above and below,
+    flex / grid = layout, lg: = only on large screens, hover: = on mouse over.
+  - "sticky top-0 z-50" keeps the header visible while scrolling.
+  - mx-auto + max-w-[1248px] centres the content.
+-->
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rent a car | Raahi</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script>
+  tailwind.config = { theme: { extend: {
+    colors: { navy:'#10223f', deep:'#0b1a33', brand:'#f5a524', label:'#c98211', soft:'#f8fafc', cream:'#fefaf2' },
+    fontFamily: { sans:['Inter','sans-serif'], head:['Sora','sans-serif'] }
+  } } }
+</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="font-sans text-navy antialiased">
+
+<!-- Reusable logo icon -->
+<svg class="hidden">
+  <symbol id="logo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+    <circle cx="6" cy="6" r="2"/><circle cx="18" cy="18" r="2"/><path d="M8 6h9a3 3 0 010 6H7a3 3 0 000 6h9"/>
+  </symbol>
+</svg>
+
+<!-- ===== Navbar ===== -->
+<header class="sticky top-0 z-50 border-b border-slate-200 bg-white/95 backdrop-blur">
+  <div class="mx-auto flex h-[72px] max-w-[1248px] items-center justify-between px-6">
+    <a href="index.html#home" class="flex items-center gap-2.5 font-head text-2xl font-bold">
+      <span class="grid h-9 w-9 place-items-center rounded-[10px] bg-brand"><svg class="h-6 w-6"><use href="#logo"/></svg></span>Raahi
+    </a>
+    <nav class="hidden gap-7 text-sm font-medium text-slate-700 lg:flex">
+      <a href="rides.html" class="hover:text-label">Rides</a>
+      <a href="rent.html" aria-current="page" class="-mx-2.5 -my-2 rounded-lg bg-slate-100 px-2.5 py-2 text-navy">Rent a Car</a>
+      <a href="pricing.html" class="hover:text-label">Pricing</a>
+      <a href="captain.html" class="hover:text-label">Become a Captain</a>
+      <a href="about.html" class="hover:text-label">About</a>
+      <a href="contact.html" class="hover:text-label">Contact</a>
+    </nav>
+    <div class="hidden items-center gap-6 text-sm font-semibold lg:flex">
+      <a href="login.html">Log in</a>
+      <a href="signup.html" class="rounded-lg bg-brand px-5 py-3 shadow-md shadow-brand/20 hover:brightness-95">Sign up</a>
+    </div>
+    <details class="lg:hidden">
+      <summary class="cursor-pointer list-none text-2xl">☰</summary>
+      <nav class="absolute inset-x-0 top-[72px] flex flex-col gap-4 border-b bg-white p-6 font-medium">
+        <a href="rides.html">Rides</a><a href="rent.html">Rent a Car</a><a href="pricing.html">Pricing</a><a href="captain.html">Become a Captain</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="login.html">Log in</a><a href="signup.html">Sign up</a>
+      </nav>
+    </details>
+  </div>
+</header>
+
+<!-- Page heading -->
+<section class="border-b border-slate-200 bg-gradient-to-br from-soft to-blue-50">
+  <div class="mx-auto max-w-[1248px] px-6 py-[72px]">
+    <p class="text-[13px] text-slate-500"><a href="index.html">Home</a><span class="mx-2.5 text-slate-300">/</span>Rent a car in Lahore</p>
+    <h1 class="mt-10 font-head text-4xl font-bold tracking-tight sm:text-[56px] sm:leading-tight">Rent a car in Lahore</h1>
+    <p class="mt-5 max-w-[610px] text-lg leading-[30px] text-slate-500">Choose from 24 verified cars with clear daily rates and flexible driver options.</p>
+  </div>
+</section>
+
+<!-- Search bar -->
+<section class="border-b border-slate-200">
+  <form class="mx-auto grid max-w-[1248px] items-center gap-5 px-6 py-5 sm:grid-cols-2 lg:grid-cols-[1fr_1fr_1fr_auto_auto]">
+    <label class="flex items-center gap-3 text-xs text-slate-400"><span class="text-lg">📍</span><span>City<input value="Lahore" class="block w-full bg-transparent text-[13px] font-semibold text-navy outline-none"></span></label>
+    <label class="flex items-center gap-3 text-xs text-slate-400"><span class="text-lg">📅</span><span>Pickup<input value="18 May, 10:00" class="block w-full bg-transparent text-[13px] font-semibold text-navy outline-none"></span></label>
+    <label class="flex items-center gap-3 text-xs text-slate-400"><span class="text-lg">📅</span><span>Return<input value="21 May, 10:00" class="block w-full bg-transparent text-[13px] font-semibold text-navy outline-none"></span></label>
+    <label class="flex gap-2 text-[13px] font-semibold">With driver<input type="checkbox" class="h-4 w-4 accent-brand"></label>
+    <button type="button" class="rounded-lg bg-navy px-5 py-3 text-sm font-semibold text-white">Update search</button>
+  </form>
+</section>
+
+<!-- Sidebar on the left, car cards on the right -->
+<!-- Filters and cars -->
+<section class="bg-[#fffffb] py-14">
+  <div class="mx-auto grid max-w-[1248px] items-start gap-8 px-6 lg:grid-cols-[248px_1fr]">
+    <form class="rounded-2xl border border-slate-200 p-6">
+      <h2 class="font-head text-xl font-semibold">Filters</h2>
+      <label class="mt-7 block border-b border-slate-200 pb-7 text-sm font-semibold"><span class="flex justify-between">Daily price<small class="font-normal text-slate-500">Rs. 3k—40k</small></span><input type="range" min="3" max="40" value="22" class="mt-5 w-full accent-brand"></label>
+      <fieldset class="border-b border-slate-200 py-6"><legend class="float-left mb-4 w-full text-sm font-semibold">Car type</legend><div class="clear-left space-y-3"><label class="flex items-center gap-2.5 text-[13px] text-slate-600"><input type="checkbox" class="h-3.5 w-3.5 accent-brand">Hatchback<span class="ml-auto text-slate-400">17</span></label><label class="flex items-center gap-2.5 text-[13px] text-slate-600"><input type="checkbox" class="h-3.5 w-3.5 accent-brand">Sedan<span class="ml-auto text-slate-400">10</span></label><label class="flex items-center gap-2.5 text-[13px] text-slate-600"><input type="checkbox" class="h-3.5 w-3.5 accent-brand">SUV<span class="ml-auto text-slate-400">16</span></label><label class="flex items-center gap-2.5 text-[13px] text-slate-600"><input type="checkbox" class="h-3.5 w-3.5 accent-brand">Van<span class="ml-auto text-slate-400">5</span></label><label class="flex items-center gap-2.5 text-[13px] text-slate-600"><input type="checkbox" class="h-3.5 w-3.5 accent-brand">Luxury<span class="ml-auto text-slate-400">1</span></label></div></fieldset>
+      <fieldset class="border-b border-slate-200 py-6"><legend class="float-left mb-4 w-full text-sm font-semibold">Transmission</legend><div class="clear-left space-y-3"><label class="flex items-center gap-2.5 text-[13px] text-slate-600"><input type="checkbox" class="h-3.5 w-3.5 accent-brand">Manual<span class="ml-auto text-slate-400">11</span></label><label class="flex items-center gap-2.5 text-[13px] text-slate-600"><input type="checkbox" class="h-3.5 w-3.5 accent-brand">Automatic<span class="ml-auto text-slate-400">1</span></label></div></fieldset>
+      <fieldset class="border-b border-slate-200 py-6"><legend class="float-left mb-4 w-full text-sm font-semibold">Fuel</legend><div class="clear-left space-y-3"><label class="flex items-center gap-2.5 text-[13px] text-slate-600"><input type="checkbox" class="h-3.5 w-3.5 accent-brand">Petrol<span class="ml-auto text-slate-400">9</span></label><label class="flex items-center gap-2.5 text-[13px] text-slate-600"><input type="checkbox" class="h-3.5 w-3.5 accent-brand">Diesel<span class="ml-auto text-slate-400">3</span></label><label class="flex items-center gap-2.5 text-[13px] text-slate-600"><input type="checkbox" class="h-3.5 w-3.5 accent-brand">Hybrid<span class="ml-auto text-slate-400">17</span></label></div></fieldset>
+      <fieldset class="border-b border-slate-200 py-6"><legend class="float-left mb-4 w-full text-sm font-semibold">Seats</legend><div class="clear-left space-y-3"><label class="flex items-center gap-2.5 text-[13px] text-slate-600"><input type="checkbox" class="h-3.5 w-3.5 accent-brand">2 to 4<span class="ml-auto text-slate-400">16</span></label><label class="flex items-center gap-2.5 text-[13px] text-slate-600"><input type="checkbox" class="h-3.5 w-3.5 accent-brand">5<span class="ml-auto text-slate-400">6</span></label><label class="flex items-center gap-2.5 text-[13px] text-slate-600"><input type="checkbox" class="h-3.5 w-3.5 accent-brand">7 or more<span class="ml-auto text-slate-400">12</span></label></div></fieldset>
+      <button type="reset" class="mt-6 text-[13px] font-semibold text-label">Clear all filters</button>
+    </form>
+
+    <div>
+      <div class="flex flex-wrap items-start justify-between gap-4">
+        <div><h2 class="font-head text-xl font-bold">Showing 24 cars</h2><p class="mt-1 text-xs text-slate-400">Available for your dates</p></div>
+        <select aria-label="Sort" class="w-[150px] rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-[13px]"><option>Recommended</option><option>Price: low to high</option><option>Price: high to low</option></select>
+      </div>
+      <div class="mt-6 grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+        <article class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+          <!-- ADD IMAGE HERE: put "suzuki-alto.jpg" inside the images folder -->
+          <div class="relative"><img src="images/suzuki-alto.jpg.jpeg.jpeg" alt="Suzuki Alto" class="h-[150px] w-full object-cover"><span class="absolute left-3 top-3 rounded-full bg-brand px-2.5 py-1 text-[10px] font-bold">Hatchback</span><button aria-label="Save" class="absolute right-3 top-3 h-9 w-9 rounded-full bg-white text-xl">♡</button></div>
+          <div class="p-[18px]"><div class="flex justify-between"><h3 class="font-head text-lg font-semibold">Suzuki Alto</h3><span class="text-xs font-bold text-label">★ 4.7</span></div><p class="text-xs text-slate-400">or similar</p><p class="my-4 border-y border-slate-100 py-4 text-xs text-slate-500">👥 5 &nbsp; ⏱ Auto &nbsp; ⛽ Petrol</p><div class="flex items-center justify-between"><p class="text-xs text-slate-400"><b class="block font-head text-lg text-navy">Rs. 4,500</b>/ day</p><a href="car.html" class="rounded-lg bg-brand px-4 py-3 text-xs font-bold">View car</a></div></div>
+        </article>
+        <article class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+          <!-- ADD IMAGE HERE: put "honda-city.jpg" inside the images folder -->
+          <div class="relative"><img src="images/honda-city.jpg.jpeg.jpeg" alt="Honda City" class="h-[150px] w-full object-cover"><span class="absolute left-3 top-3 rounded-full bg-brand px-2.5 py-1 text-[10px] font-bold">Sedan</span><button aria-label="Save" class="absolute right-3 top-3 h-9 w-9 rounded-full bg-white text-xl">♡</button></div>
+          <div class="p-[18px]"><div class="flex justify-between"><h3 class="font-head text-lg font-semibold">Honda City</h3><span class="text-xs font-bold text-label">★ 4.9</span></div><p class="text-xs text-slate-400">or similar</p><p class="my-4 border-y border-slate-100 py-4 text-xs text-slate-500">👥 5 &nbsp; ⏱ Auto &nbsp; ⛽ Petrol</p><div class="flex items-center justify-between"><p class="text-xs text-slate-400"><b class="block font-head text-lg text-navy">Rs. 8,500</b>/ day</p><a href="car.html" class="rounded-lg bg-brand px-4 py-3 text-xs font-bold">View car</a></div></div>
+        </article>
+        <article class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+          <!-- ADD IMAGE HERE: put "toyota-corolla.jpg" inside the images folder -->
+          <div class="relative"><img src="images/toyota-corolla.jpg.jpeg.jpeg" alt="Toyota Corolla" class="h-[150px] w-full object-cover"><span class="absolute left-3 top-3 rounded-full bg-brand px-2.5 py-1 text-[10px] font-bold">Popular</span><button aria-label="Save" class="absolute right-3 top-3 h-9 w-9 rounded-full bg-white text-xl">♡</button></div>
+          <div class="p-[18px]"><div class="flex justify-between"><h3 class="font-head text-lg font-semibold">Toyota Corolla</h3><span class="text-xs font-bold text-label">★ 4.8</span></div><p class="text-xs text-slate-400">or similar</p><p class="my-4 border-y border-slate-100 py-4 text-xs text-slate-500">👥 5 &nbsp; ⏱ Auto &nbsp; ⛽ Petrol</p><div class="flex items-center justify-between"><p class="text-xs text-slate-400"><b class="block font-head text-lg text-navy">Rs. 12,500</b>/ day</p><a href="car.html" class="rounded-lg bg-brand px-4 py-3 text-xs font-bold">View car</a></div></div>
+        </article>
+        <article class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+          <!-- ADD IMAGE HERE: put "toyota-hiace.jpg" inside the images folder -->
+          <div class="relative"><img src="images/toyota-hiace.jpg.jpeg.jpeg" alt="Toyota Hiace" class="h-[150px] w-full object-cover"><span class="absolute left-3 top-3 rounded-full bg-brand px-2.5 py-1 text-[10px] font-bold">Van</span><button aria-label="Save" class="absolute right-3 top-3 h-9 w-9 rounded-full bg-white text-xl">♡</button></div>
+          <div class="p-[18px]"><div class="flex justify-between"><h3 class="font-head text-lg font-semibold">Toyota Hiace</h3><span class="text-xs font-bold text-label">★ 4.8</span></div><p class="text-xs text-slate-400">or similar</p><p class="my-4 border-y border-slate-100 py-4 text-xs text-slate-500">👥 5 &nbsp; ⏱ Auto &nbsp; ⛽ Petrol</p><div class="flex items-center justify-between"><p class="text-xs text-slate-400"><b class="block font-head text-lg text-navy">Rs. 18,000</b>/ day</p><a href="car.html" class="rounded-lg bg-brand px-4 py-3 text-xs font-bold">View car</a></div></div>
+        </article>
+        <article class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+          <!-- ADD IMAGE HERE: put "suzuki-alto.jpg" inside the images folder -->
+          <div class="relative"><img src="images/suzuki-alto.jpg.jpeg.jpeg" alt="Suzuki Alto" class="h-[150px] w-full object-cover"><span class="absolute left-3 top-3 rounded-full bg-brand px-2.5 py-1 text-[10px] font-bold">Hatchback</span><button aria-label="Save" class="absolute right-3 top-3 h-9 w-9 rounded-full bg-white text-xl">♡</button></div>
+          <div class="p-[18px]"><div class="flex justify-between"><h3 class="font-head text-lg font-semibold">Suzuki Alto</h3><span class="text-xs font-bold text-label">★ 4.7</span></div><p class="text-xs text-slate-400">or similar</p><p class="my-4 border-y border-slate-100 py-4 text-xs text-slate-500">👥 5 &nbsp; ⏱ Auto &nbsp; ⛽ Petrol</p><div class="flex items-center justify-between"><p class="text-xs text-slate-400"><b class="block font-head text-lg text-navy">Rs. 4,500</b>/ day</p><a href="car.html" class="rounded-lg bg-brand px-4 py-3 text-xs font-bold">View car</a></div></div>
+        </article>
+        <article class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+          <!-- ADD IMAGE HERE: put "honda-city.jpg" inside the images folder -->
+          <div class="relative"><img src="images/honda-city.jpg.jpeg.jpeg" alt="Honda City" class="h-[150px] w-full object-cover"><span class="absolute left-3 top-3 rounded-full bg-brand px-2.5 py-1 text-[10px] font-bold">Sedan</span><button aria-label="Save" class="absolute right-3 top-3 h-9 w-9 rounded-full bg-white text-xl">♡</button></div>
+          <div class="p-[18px]"><div class="flex justify-between"><h3 class="font-head text-lg font-semibold">Honda City</h3><span class="text-xs font-bold text-label">★ 4.9</span></div><p class="text-xs text-slate-400">or similar</p><p class="my-4 border-y border-slate-100 py-4 text-xs text-slate-500">👥 5 &nbsp; ⏱ Auto &nbsp; ⛽ Petrol</p><div class="flex items-center justify-between"><p class="text-xs text-slate-400"><b class="block font-head text-lg text-navy">Rs. 8,500</b>/ day</p><a href="car.html" class="rounded-lg bg-brand px-4 py-3 text-xs font-bold">View car</a></div></div>
+        </article>
+        <article class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+          <!-- ADD IMAGE HERE: put "toyota-corolla.jpg" inside the images folder -->
+          <div class="relative"><img src="images/toyota-corolla.jpg.jpeg.jpeg" alt="Toyota Corolla" class="h-[150px] w-full object-cover"><span class="absolute left-3 top-3 rounded-full bg-brand px-2.5 py-1 text-[10px] font-bold">Popular</span><button aria-label="Save" class="absolute right-3 top-3 h-9 w-9 rounded-full bg-white text-xl">♡</button></div>
+          <div class="p-[18px]"><div class="flex justify-between"><h3 class="font-head text-lg font-semibold">Toyota Corolla</h3><span class="text-xs font-bold text-label">★ 4.8</span></div><p class="text-xs text-slate-400">or similar</p><p class="my-4 border-y border-slate-100 py-4 text-xs text-slate-500">👥 5 &nbsp; ⏱ Auto &nbsp; ⛽ Petrol</p><div class="flex items-center justify-between"><p class="text-xs text-slate-400"><b class="block font-head text-lg text-navy">Rs. 12,500</b>/ day</p><a href="car.html" class="rounded-lg bg-brand px-4 py-3 text-xs font-bold">View car</a></div></div>
+        </article>
+        <article class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+          <!-- ADD IMAGE HERE: put "toyota-hiace.jpg" inside the images folder -->
+          <div class="relative"><img src="images/toyota-hiace.jpg.jpeg.jpeg" alt="Toyota Hiace" class="h-[150px] w-full object-cover"><span class="absolute left-3 top-3 rounded-full bg-brand px-2.5 py-1 text-[10px] font-bold">Van</span><button aria-label="Save" class="absolute right-3 top-3 h-9 w-9 rounded-full bg-white text-xl">♡</button></div>
+          <div class="p-[18px]"><div class="flex justify-between"><h3 class="font-head text-lg font-semibold">Toyota Hiace</h3><span class="text-xs font-bold text-label">★ 4.8</span></div><p class="text-xs text-slate-400">or similar</p><p class="my-4 border-y border-slate-100 py-4 text-xs text-slate-500">👥 5 &nbsp; ⏱ Auto &nbsp; ⛽ Petrol</p><div class="flex items-center justify-between"><p class="text-xs text-slate-400"><b class="block font-head text-lg text-navy">Rs. 18,000</b>/ day</p><a href="car.html" class="rounded-lg bg-brand px-4 py-3 text-xs font-bold">View car</a></div></div>
+        </article>
+        <article class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+          <!-- ADD IMAGE HERE: put "suzuki-alto.jpg" inside the images folder -->
+          <div class="relative"><img src="images/suzuki-alto.jpg.jpeg.jpeg" alt="Suzuki Alto" class="h-[150px] w-full object-cover"><span class="absolute left-3 top-3 rounded-full bg-brand px-2.5 py-1 text-[10px] font-bold">Hatchback</span><button aria-label="Save" class="absolute right-3 top-3 h-9 w-9 rounded-full bg-white text-xl">♡</button></div>
+          <div class="p-[18px]"><div class="flex justify-between"><h3 class="font-head text-lg font-semibold">Suzuki Alto</h3><span class="text-xs font-bold text-label">★ 4.7</span></div><p class="text-xs text-slate-400">or similar</p><p class="my-4 border-y border-slate-100 py-4 text-xs text-slate-500">👥 5 &nbsp; ⏱ Auto &nbsp; ⛽ Petrol</p><div class="flex items-center justify-between"><p class="text-xs text-slate-400"><b class="block font-head text-lg text-navy">Rs. 4,500</b>/ day</p><a href="car.html" class="rounded-lg bg-brand px-4 py-3 text-xs font-bold">View car</a></div></div>
+        </article>
+        <article class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+          <!-- ADD IMAGE HERE: put "honda-city.jpg" inside the images folder -->
+          <div class="relative"><img src="images/honda-city.jpg.jpeg.jpeg" alt="Honda City" class="h-[150px] w-full object-cover"><span class="absolute left-3 top-3 rounded-full bg-brand px-2.5 py-1 text-[10px] font-bold">Sedan</span><button aria-label="Save" class="absolute right-3 top-3 h-9 w-9 rounded-full bg-white text-xl">♡</button></div>
+          <div class="p-[18px]"><div class="flex justify-between"><h3 class="font-head text-lg font-semibold">Honda City</h3><span class="text-xs font-bold text-label">★ 4.9</span></div><p class="text-xs text-slate-400">or similar</p><p class="my-4 border-y border-slate-100 py-4 text-xs text-slate-500">👥 5 &nbsp; ⏱ Auto &nbsp; ⛽ Petrol</p><div class="flex items-center justify-between"><p class="text-xs text-slate-400"><b class="block font-head text-lg text-navy">Rs. 8,500</b>/ day</p><a href="car.html" class="rounded-lg bg-brand px-4 py-3 text-xs font-bold">View car</a></div></div>
+        </article>
+        <article class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+          <!-- ADD IMAGE HERE: put "toyota-corolla.jpg" inside the images folder -->
+          <div class="relative"><img src="images/toyota-corolla.jpg.jpeg.jpeg" alt="Toyota Corolla" class="h-[150px] w-full object-cover"><span class="absolute left-3 top-3 rounded-full bg-brand px-2.5 py-1 text-[10px] font-bold">Popular</span><button aria-label="Save" class="absolute right-3 top-3 h-9 w-9 rounded-full bg-white text-xl">♡</button></div>
+          <div class="p-[18px]"><div class="flex justify-between"><h3 class="font-head text-lg font-semibold">Toyota Corolla</h3><span class="text-xs font-bold text-label">★ 4.8</span></div><p class="text-xs text-slate-400">or similar</p><p class="my-4 border-y border-slate-100 py-4 text-xs text-slate-500">👥 5 &nbsp; ⏱ Auto &nbsp; ⛽ Petrol</p><div class="flex items-center justify-between"><p class="text-xs text-slate-400"><b class="block font-head text-lg text-navy">Rs. 12,500</b>/ day</p><a href="car.html" class="rounded-lg bg-brand px-4 py-3 text-xs font-bold">View car</a></div></div>
+        </article>
+        <article class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+          <!-- ADD IMAGE HERE: put "toyota-hiace.jpg" inside the images folder -->
+          <div class="relative"><img src="images/toyota-hiace.jpg.jpeg.jpeg" alt="Toyota Hiace" class="h-[150px] w-full object-cover"><span class="absolute left-3 top-3 rounded-full bg-brand px-2.5 py-1 text-[10px] font-bold">Van</span><button aria-label="Save" class="absolute right-3 top-3 h-9 w-9 rounded-full bg-white text-xl">♡</button></div>
+          <div class="p-[18px]"><div class="flex justify-between"><h3 class="font-head text-lg font-semibold">Toyota Hiace</h3><span class="text-xs font-bold text-label">★ 4.8</span></div><p class="text-xs text-slate-400">or similar</p><p class="my-4 border-y border-slate-100 py-4 text-xs text-slate-500">👥 5 &nbsp; ⏱ Auto &nbsp; ⛽ Petrol</p><div class="flex items-center justify-between"><p class="text-xs text-slate-400"><b class="block font-head text-lg text-navy">Rs. 18,000</b>/ day</p><a href="car.html" class="rounded-lg bg-brand px-4 py-3 text-xs font-bold">View car</a></div></div>
+        </article>
+      </div>
+      <nav aria-label="Pages" class="mt-10 flex justify-center gap-2 text-sm">
+        <a href="#" class="grid h-10 w-10 place-items-center rounded-lg border border-slate-200 bg-white text-slate-600">←</a>
+        <a href="#" class="grid h-10 w-10 place-items-center rounded-lg border border-brand bg-brand font-bold">1</a>
+        <a href="#" class="grid h-10 w-10 place-items-center rounded-lg border border-slate-200 bg-white text-slate-600">2</a>
+        <a href="#" class="grid h-10 w-10 place-items-center rounded-lg border border-slate-200 bg-white text-slate-600">3</a>
+        <a href="#" class="grid h-10 w-10 place-items-center rounded-lg border border-slate-200 bg-white text-slate-600">→</a>
+      </nav>
+    </div>
+  </div>
+</section>
+
+<!-- Footer: logo column and three link columns -->
+<!-- ===== 8. Footer ===== -->
+<footer id="contact" class="bg-deep pb-8 pt-20 text-sm text-slate-400">
+  <div class="mx-auto max-w-[1248px] px-6">
+    <div class="grid gap-10 md:grid-cols-[470px_1fr_1fr_1fr] md:gap-0">
+      <div>
+        <div class="w-fit text-center font-head text-xs font-bold text-white"><span class="grid h-9 w-9 place-items-center rounded-[10px] bg-brand text-navy"><svg class="h-6 w-6"><use href="#logo"/></svg></span>Raahi</div>
+        <p class="mt-6 max-w-[320px] text-base leading-6">Ride or rent, anywhere in Pakistan. Safe, simple and always there when you need us.</p>
+        <div class="mt-6 flex gap-2.5 text-white">
+          <a href="#" aria-label="Email" class="grid h-9 w-9 place-items-center rounded-full border border-white/15">@</a>
+          <a href="#" aria-label="Chat" class="grid h-9 w-9 place-items-center rounded-full border border-white/15">◯</a>
+          <a href="#" aria-label="Send" class="grid h-9 w-9 place-items-center rounded-full border border-white/15">➤</a>
+        </div>
+      </div>
+      <nav class="flex flex-col gap-3"><h3 class="mb-2 font-head font-semibold text-brand">Company</h3><a href="about.html">About</a><a href="contact.html">Careers</a><a href="contact.html">Press</a><a href="contact.html">Contact</a></nav>
+      <nav class="flex flex-col gap-3"><h3 class="mb-2 font-head font-semibold text-brand">Services</h3><a href="rides.html">Bike</a><a href="rides.html">Car</a><a href="rides.html">AC Car</a><a href="rent.html">Car Rental</a></nav>
+      <nav class="flex flex-col gap-3"><h3 class="mb-2 font-head font-semibold text-brand">Support</h3><a href="contact.html#faq">Help center</a><a href="#">Safety</a><a href="#">Terms</a><a href="#">Privacy</a></nav>
+    </div>
+    <div class="mt-16 flex justify-between border-t border-white/10 pt-6 text-xs text-slate-500"><p>© 2026 Raahi. All rights reserved.</p><p>English ⌄</p></div>
+  </div>
+</footer>
+</body>
+</html>

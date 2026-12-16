@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<!--
+  HOW THIS PAGE WORKS
+  - Styling uses Tailwind classes. Examples: py-24 = space above and below,
+    flex / grid = layout, lg: = only on large screens, hover: = on mouse over.
+  - "sticky top-0 z-50" keeps the header visible while scrolling.
+  - mx-auto + max-w-[1248px] centres the content.
+-->
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign up | Raahi</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script>
+  tailwind.config = { theme: { extend: {
+    colors: { navy:'#10223f', deep:'#0b1a33', brand:'#f5a524', label:'#c98211', soft:'#f8fafc', cream:'#fefaf2' },
+    fontFamily: { sans:['Inter','sans-serif'], head:['Sora','sans-serif'] }
+  } } }
+</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="font-sans text-navy antialiased">
+
+<!-- Reusable logo icon -->
+<svg class="hidden">
+  <symbol id="logo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+    <circle cx="6" cy="6" r="2"/><circle cx="18" cy="18" r="2"/><path d="M8 6h9a3 3 0 010 6H7a3 3 0 000 6h9"/>
+  </symbol>
+</svg>
+
+<!-- ===== Navbar ===== -->
+<header class="sticky top-0 z-50 border-b border-slate-200 bg-white/95 backdrop-blur">
+  <div class="mx-auto flex h-[72px] max-w-[1248px] items-center justify-between px-6">
+    <a href="index.html#home" class="flex items-center gap-2.5 font-head text-2xl font-bold">
+      <span class="grid h-9 w-9 place-items-center rounded-[10px] bg-brand"><svg class="h-6 w-6"><use href="#logo"/></svg></span>Raahi
+    </a>
+    <nav class="hidden gap-7 text-sm font-medium text-slate-700 lg:flex">
+      <a href="rides.html" class="hover:text-label">Rides</a>
+      <a href="rent.html" class="hover:text-label">Rent a Car</a>
+      <a href="pricing.html" class="hover:text-label">Pricing</a>
+      <a href="captain.html" class="hover:text-label">Become a Captain</a>
+      <a href="about.html" class="hover:text-label">About</a>
+      <a href="contact.html" class="hover:text-label">Contact</a>
+    </nav>
+    <div class="hidden items-center gap-6 text-sm font-semibold lg:flex">
+      <a href="login.html">Log in</a>
+      <a href="signup.html" class="rounded-lg bg-brand px-5 py-3 shadow-md shadow-brand/20 hover:brightness-95">Sign up</a>
+    </div>
+    <details class="lg:hidden">
+      <summary class="cursor-pointer list-none text-2xl">☰</summary>
+      <nav class="absolute inset-x-0 top-[72px] flex flex-col gap-4 border-b bg-white p-6 font-medium">
+        <a href="rides.html">Rides</a><a href="rent.html">Rent a Car</a><a href="pricing.html">Pricing</a><a href="captain.html">Become a Captain</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="login.html">Log in</a><a href="signup.html">Sign up</a>
+      </nav>
+    </details>
+  </div>
+</header>
+
+<!-- Two halves on large screens; the photo is hidden on phones -->
+<main class="grid min-h-[calc(100vh-72px)] lg:grid-cols-2">
+<aside class="relative hidden flex-col justify-between bg-deep p-12 text-white lg:flex">
+<!-- ADD IMAGE HERE: put "hero-bg.jpg" inside the images folder -->
+<img src="images/hero-bg.jpg.jpeg.jpeg" alt="" class="absolute inset-0 h-full w-full object-cover">
+<div class="absolute inset-0 bg-gradient-to-t from-deep via-deep/60 to-deep/30"></div>
+<a href="index.html" class="relative flex items-center gap-2.5 font-head text-2xl font-bold"><span class="grid h-9 w-9 place-items-center rounded-[10px] bg-brand text-navy"><svg class="h-6 w-6"><use href="#logo"/></svg></span>Raahi</a>
+<figure class="relative"><p class="text-brand">★★★★★</p><blockquote class="mt-4 max-w-[500px] font-head text-[26px] font-semibold leading-snug">“Raahi makes getting around Lahore feel easy, safe and dependable.”</blockquote><figcaption class="mt-4 text-xs text-slate-300">— Hira, Raahi rider</figcaption></figure></aside>
+
+<!-- Right half: the form -->
+<section class="relative flex items-center justify-center bg-[#fffffb] px-6 py-20">
+<a href="index.html" class="absolute left-8 top-7 text-sm text-slate-500">← Back to home</a>
+<div class="w-full max-w-[430px]">
+<p class="text-xs font-bold tracking-widest text-label">WELCOME TO RAAHI</p><h1 class="mt-3 font-head text-[34px] font-bold tracking-tight">Create your account</h1><p class="mt-2 text-sm text-slate-500">Your next journey starts here.</p>
+<!-- These two "tabs" are links between the pages -->
+<div class="mt-6 grid grid-cols-2 rounded-xl bg-slate-100 p-1 text-center text-sm font-semibold"><a href="login.html" class="py-3 text-slate-500">Log in</a><a href="signup.html" class="rounded-lg bg-white py-3 shadow">Sign up</a></div>
+<!-- "required" makes the browser check the fields before going home -->
+<form action="index.html" class="mt-6 space-y-4 text-xs font-semibold"><label class="block">Full name<input type="text" required placeholder="Your full name" class="mt-2 h-12 w-full rounded-lg border border-slate-200 bg-white px-4 text-sm font-normal outline-none focus:border-brand"></label><label class="block">Phone or email<input type="text" required placeholder="+92 300 0000000" class="mt-2 h-12 w-full rounded-lg border border-slate-200 bg-white px-4 text-sm font-normal outline-none focus:border-brand"></label><label class="block">Email<input type="email" required placeholder="you@example.com" class="mt-2 h-12 w-full rounded-lg border border-slate-200 bg-white px-4 text-sm font-normal outline-none focus:border-brand"></label><label class="block">Password<span class="relative block"><input type="password" required minlength="8" placeholder="At least 8 characters" class="mt-2 h-12 w-full rounded-lg border border-slate-200 bg-white px-4 text-sm font-normal outline-none focus:border-brand pr-16">
+<!-- Small JavaScript: switches the box between hidden and visible text -->
+<button type="button" class="absolute right-4 top-[22px] text-label" onclick="const i=this.previousElementSibling;i.type=i.type==='password'?'text':'password';this.textContent=i.type==='password'?'Show':'Hide'">Show</button></span></label><label class="block">Confirm password<input type="password" required placeholder="Repeat your password" class="mt-2 h-12 w-full rounded-lg border border-slate-200 bg-white px-4 text-sm font-normal outline-none focus:border-brand"></label><label class="flex gap-2 font-normal text-slate-500"><input type="checkbox" required class="accent-brand">I agree to the terms</label>
+<button class="w-full rounded-lg bg-brand py-3.5 text-sm shadow-lg shadow-brand/30">Create account →</button></form>
+<p class="my-6 flex items-center gap-3 text-xs text-slate-400 before:h-px before:flex-1 before:bg-slate-200 after:h-px after:flex-1 after:bg-slate-200">or continue with</p>
+<div class="grid grid-cols-2 gap-3 text-sm"><button type="button" class="rounded-lg border border-slate-200 py-3 font-semibold">G &nbsp;Google</button><button type="button" class="rounded-lg border border-slate-200 py-3 font-semibold">● &nbsp;Apple</button></div>
+<p class="mt-6 text-center text-sm text-slate-500">Need help? <a href="contact.html" class="font-semibold text-label">Contact support</a></p>
+</div></section></main>
+</body>
+</html>
